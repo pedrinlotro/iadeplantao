@@ -1,0 +1,1 @@
+- 2026-12-16: primeira edição, 7 itens (OpenAI, Claude, Google).
