@@ -6,7 +6,8 @@
   "titulo": "Google apresenta o Gemini Titanium, modelo restrito para cibersegurança",
   "resumo": "Não haverá lançamento amplo: o acesso é restrito, dentro do programa Fairwind. O Google afirma que cinco pesquisadores acharam mais de 100 falhas críticas inéditas em 48 horas, mas não publicou os detalhes.",
   "link": "https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours",
-  "imprensa": true
+  "imprensa": true,
+  "texto": "O Google apresentou o Gemini Titanium, um modelo da DeepMind dedicado a cibersegurança. Ele não é um Gemini de uso geral: segundo Raluca Ada Popa, que lidera a área de segurança do Gemini, não há planos de um lançamento amplo por enquanto.\n\nO principal resultado divulgado é que cinco pesquisadores, em 48 horas de uso, encontraram mais de 100 vulnerabilidades críticas até então desconhecidas em software de código aberto, frameworks web, Linux e navegadores. Segundo o Google, elas foram ou estavam sendo reportadas aos mantenedores.\n\nNos benchmarks preliminares, do próprio Google, o modelo marca 92,2% em descoberta de falhas na primeira tentativa (SEC-bench Pro) e 76,9% em correção (CWE-bench v2). São números do fabricante, que vale ler com cautela.\n\nO acesso é restrito. Começa com poucos parceiros de proteção de infraestrutura crítica, e há uma prévia privada no Wiz Red Agent. O preço não foi informado.\n\nPara quem desenvolve, o recado é prático: encontrar falhas está ficando mais rápido, e corrigir precisa acompanhar. Foi o alerta de Dan Lorenc, CEO da Chainguard, ao elogiar o modelo: agora há muito mais bugs para consertar."
  },
  {
   "data": "2026-12-15",
@@ -15,7 +16,8 @@
   "titulo": "Alibaba lança o HappyOyster 1.5, modelo de mundo interativo",
   "resumo": "Gera vídeo 720p contínuo com áudio por mais de três minutos, e dá para mudar cenas e dirigir personagens por texto durante a geração.",
   "link": "https://technode.com/2026/12/16/alibabas-latest-ai-release-adds-to-the-global-race-for-world-models",
-  "imprensa": true
+  "imprensa": true,
+  "texto": "A Alibaba lançou em 15 de dezembro o HappyOyster 1.5, um modelo de mundo: ele gera um ambiente digital com o qual dá para interagir em tempo real.\n\nSegundo a empresa, o modelo produz vídeo contínuo em 720p, com áudio sincronizado, por mais de três minutos, e responde a comandos em até um segundo. Por texto, o usuário troca de cena, dirige personagens e conduz a história enquanto o vídeo é gerado. Um novo mecanismo de memória tenta manter cenários e personagens consistentes quando reaparecem.\n\nA documentação lista três modos (exploração de mundo, direção em tempo real e interação com personagens), com usos como entretenimento interativo e pré-visualização de filmes.\n\nA disputa inclui o Genie 4, do Google DeepMind, o Hy-Nomas, da Tencent, e o Cosmos 3, da Nvidia. Ainda há obstáculos conhecidos na área, como consistência de longo prazo, física complexa e custo de computação."
  },
  {
   "data": "2026-12-14",
@@ -24,7 +26,8 @@
   "titulo": "DeepSeek V4.1-Flash-1214 sai com pesos abertos e uso de computador",
   "resumo": "Licença MIT, chamadas de ferramentas em paralelo e controle do desktop; na API, o nome continua deepseek-flash. No Terminal-Bench 4.1, a própria DeepSeek reporta salto de 39,2 para 61,1.",
   "link": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/",
-  "imprensa": true
+  "imprensa": true,
+  "texto": "A DeepSeek publicou o V4.1-Flash-1214, uma atualização com pesos abertos, sob licença MIT, voltada a quem constrói agentes. As novidades são o uso do computador (desktop) e chamadas de ferramentas em paralelo.\n\nO modelo é multimodal (texto e imagem), com contexto de 1 milhão de tokens. Rodar em casa não é trivial: o checkpoint tem cerca de 511 GB, e o vLLM indica no mínimo 614 GB de VRAM, algo como um nó com oito H200.\n\nPela API, o identificador é deepseek-flash. Sem cache, a entrada custa US$ 0,15 por milhão de tokens fora do pico e US$ 0,30 no pico. A saída custa US$ 0,60 e US$ 1,20.\n\nNos números da própria DeepSeek, o Terminal-Bench 4.1 subiu de 39,2 para 61,1 em relação à versão 1017. Ainda assim, o modelo fica atrás dos principais modelos proprietários na maioria dos testes.\n\nO uso do computador funciona no DeepSeek Harness, Codex, Claude Code e OpenCode, em macOS 14 ou superior e Windows 11 x64. WSL não é suportado."
  },
  {
   "data": "2026-12-14",
@@ -32,7 +35,8 @@
   "fonte": "OpenAI",
   "titulo": "Skydive: ChatGPT passa a operar o Mac por voz ou texto",
   "resumo": "Segundo a OpenAI, é mais de 10 vezes mais rápido que o uso de computador anterior. A liberação começa para usuários Pro (fora do EEE, Reino Unido e Suíça) e Business Premium; Windows vem depois.",
-  "link": "https://openai.com/index/meet-skydive/"
+  "link": "https://openai.com/index/meet-skydive/",
+  "texto": "A OpenAI começou a liberar o Skydive, recurso do app do ChatGPT para macOS que vê a tela e opera o computador a partir de instruções digitadas ou faladas. Dá para acompanhar e redirecionar enquanto ele trabalha.\n\nPor segurança, ele pausa alguns segundos antes de ações como enviar uma mensagem ou apagar arquivos de vez. Para interromper, há um botão na tela e o atalho de apertar Esc duas vezes. Mexer o mouse também retoma o controle.\n\nA empresa afirma que as respostas são 17 vezes mais rápidas no modo padrão que no uso de computador anterior. Sobre privacidade, diz que imagens da tela e áudio do microfone não são salvos, mas que um registro textual pode ser guardado se as checagens de segurança apontarem um problema.\n\nEstá chegando a usuários Pro fora do Espaço Econômico Europeu, Reino Unido e Suíça, e a clientes Business Premium. Versão para Windows é prometida para breve. O uso consome os limites do ChatGPT e do Codex."
  },
  {
   "data": "2026-12-11",
@@ -40,7 +44,8 @@
   "fonte": "OpenAI",
   "titulo": "Responses API ganha ferramenta para entender vídeo",
   "resumo": "Com a video_read, o GPT-6.3 Astra escolhe quais trechos do vídeo examinar, inclusive o áudio. Não há taxa extra por leitura: paga-se pelos quadros e pelo áudio processados.",
-  "link": "https://developers.openai.com/api/docs/guides/tools-video-understanding"
+  "link": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+  "texto": "A Responses API da OpenAI ganhou a ferramenta video_read. Em vez de receber o vídeo inteiro de uma vez, o GPT-6.3 Astra escolhe quais trechos inspecionar, volta a segmentos para ver mais quadros e pode ouvir o áudio.\n\nHá dois jeitos de usar: enviar o arquivo pela Files API, para processamento no servidor da OpenAI, ou hospedar o vídeo e responder às chamadas do modelo na sua aplicação. Por enquanto, só o GPT-6.3 Astra suporta a ferramenta.\n\nNão há taxa separada: paga-se pelos quadros e pelo áudio como tokens de entrada. No exemplo da documentação, quatro quadros em 768×432 e dois segundos de áudio custam cerca de US$ 0,013.\n\nNo processamento hospedado, a cópia temporária é apagada a cada leitura sob Zero Data Retention. O arquivo enviado pela Files API, porém, permanece até você excluir."
  },
  {
   "data": "2026-12-16",
@@ -48,7 +53,8 @@
   "fonte": "Claude Platform",
   "titulo": "Claude ganha SDK para Rust em beta público",
   "resumo": "A plataforma agora tem um SDK oficial para Rust, instalado com cargo add anthropic. No mesmo dia, a exportação via OpenTelemetry saiu do beta.",
-  "link": "https://platform.claude.com/docs/en/release-notes/overview"
+  "link": "https://platform.claude.com/docs/en/release-notes/overview",
+  "texto": "A plataforma do Claude lançou em 16 de dezembro, em beta público, um SDK oficial para Rust. A instalação é a de sempre: cargo add anthropic.\n\nAs notas do mesmo dia trazem outra novidade para quem monitora aplicações: a exportação via OpenTelemetry saiu do beta, e a API de destinos de telemetria não exige mais o cabeçalho de beta.\n\nO rastreamento de chamadas também passou a cobrir o modelo conselheiro e as compactações em sessões de Managed Agents. Se você lê o consumo de tokens de compactação, ajuste suas consultas: esses dados agora ficam nos spans das requisições ao modelo."
  },
  {
   "data": "2026-12-15",
@@ -56,7 +62,8 @@
   "fonte": "Claude Platform",
   "titulo": "Atenção: mudança incompatível no provider Terraform da Claude",
   "resumo": "Alguns argumentos e atributos passaram a ser objetos. Revise o código antes de atualizar: comparar um deles com texto não gera erro e pode fazer o Terraform alterar ou destruir recursos.",
-  "link": "https://platform.claude.com/docs/en/release-notes/overview"
+  "link": "https://platform.claude.com/docs/en/release-notes/overview",
+  "texto": "Quem gerencia recursos da Claude com Terraform precisa revisar o código antes de atualizar o provider. Em uma mudança incompatível, anunciada em 15 de dezembro, alguns argumentos e atributos passaram a ser objetos.\n\nHá dois comportamentos diferentes. Atribuir um texto a um desses campos interrompe o terraform plan, e o problema aparece na hora. Já comparar um deles com um texto não gera erro nenhum, e pode fazer o Terraform alterar, destruir ou criar recursos.\n\nA recomendação prática é fixar a versão atual, procurar no código comparações com esses campos e ler o plano com atenção antes de aplicar."
  },
  {
   "data": "2026-12-11",
@@ -64,7 +71,8 @@
   "fonte": "OpenAI",
   "titulo": "OpenAI lança o GPT-6.3 Astra na API",
   "resumo": "Disponível nas APIs Responses e Chat Completions, voltado a programação complexa, design visual e pesquisa. Na Responses, aceita áudio direto, sem transcrição prévia.",
-  "link": "https://developers.openai.com/api/docs/changelog"
+  "link": "https://developers.openai.com/api/docs/changelog",
+  "texto": "A OpenAI colocou o GPT-6.3 Astra na API em 11 de dezembro, disponível tanto na Responses quanto na Chat Completions. O foco declarado é programação complexa, design visual e pesquisa.\n\nUma novidade útil é o áudio direto na Responses API: dá para enviar o som e perguntar sobre a fala ou outros ruídos sem transcrever antes.\n\nO lançamento veio acompanhado de outros recursos, como a leitura de vídeo sob demanda e o raciocínio persistente em beta. Antes de migrar, vale comparar custo e qualidade com o modelo que você usa hoje, nos seus próprios casos."
  },
  {
   "data": "2026-12-11",
@@ -72,7 +80,8 @@
   "fonte": "OpenAI",
   "titulo": "Raciocínio persistente de até 24 horas entra em beta",
   "resumo": "Na Responses API, dá para entregar um objetivo ao GPT-6.3 Astra e deixar que ele use ferramentas e confira o próprio trabalho por até 24 horas em um turno.",
-  "link": "https://developers.openai.com/api/docs/changelog"
+  "link": "https://developers.openai.com/api/docs/changelog",
+  "texto": "A OpenAI abriu em beta o raciocínio persistente para o GPT-6.3 Astra na Responses API. A ideia é entregar um objetivo, e não um passo a passo.\n\nEm um único turno, o modelo pode trabalhar por até 24 horas, usando ferramentas, conferindo o próprio trabalho e tentando outras abordagens.\n\nPara tarefas longas, como migrações ou investigações, o potencial é grande. Antes de soltar um agente por tantas horas, porém, defina limites de gasto, restrinja o que as ferramentas podem alterar e tenha um critério claro de conclusão."
  },
  {
   "data": "2026-12-09",
@@ -80,7 +89,8 @@
   "fonte": "Claude Platform",
   "titulo": "Ferramentas assíncronas chegam à Messages API",
   "resumo": "Uma chamada lenta pode responder com status \"running\" e o Claude segue trabalhando. Útil para suítes de teste, ingestão de dados e buscas demoradas.",
-  "link": "https://platform.claude.com/docs/en/release-notes/overview"
+  "link": "https://platform.claude.com/docs/en/release-notes/overview",
+  "texto": "A Messages API do Claude ganhou ferramentas assíncronas em 9 de dezembro. Antes, o modelo esperava o resultado de cada ferramenta. Agora a aplicação pode avisar que o resultado vem depois, e o Claude segue em outra parte do trabalho.\n\nNa prática, sua aplicação responde à chamada lenta com um tool_result de status \"running\" e envia o resultado quando estiver pronto. As definições de ferramentas continuam as mesmas, e você decide chamada a chamada.\n\nUm exemplo: rodar uma suíte de testes de 20 minutos enquanto o Claude escreve as notas de versão, e depois investigar as falhas. Vale para testes, análise de grandes volumes de dados e buscas em muitos documentos.\n\nEm Managed Agents, o recurso está em beta e é ativado na criação da sessão. A disponibilidade é a partir do Claude Opus 4.8, e a API de modelos informa quem suporta."
  },
  {
   "data": "2026-12-09",
@@ -88,7 +98,8 @@
   "fonte": "Google",
   "titulo": "Assinantes do Google AI Ultra podem usar o Gemini 4 em agentes de código de terceiros",
   "resumo": "Piloto até 9 de janeiro de 2027 dá uma cota separada em ferramentas como OpenCode, Amp e Pi. Vale só para contas pessoais @gmail.com.",
-  "link": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+  "link": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+  "texto": "O Google abriu um piloto para assinantes do AI Ultra usarem os modelos Gemini 4 em agentes de código de terceiros. Vai até 9 de janeiro de 2027.\n\nA lista inclui Amp, fx (da Vercel), Hermes Agent, omp, OpenClaw, OpenCode e Pi. A cota é mensal e separada, sem afetar os limites do Antigravity, do app Gemini ou do AI Studio.\n\nEstão disponíveis o Gemini 4 Neon, Carbon e Hydrogen, além do Gemini 3.5 Flash-Lite. O Google não cobra a mais, mas os aplicativos podem cobrar por hospedagem ou recursos próprios.\n\nHá uma restrição importante: só valem contas pessoais @gmail.com. Planos AI Pro e Plus, Workspace, Education e membros de grupo familiar ficam de fora."
  },
  {
   "data": "2026-12-06",
@@ -96,6 +107,7 @@
   "fonte": "OpenAI",
   "titulo": "SDK Java da OpenAI chega à versão 5.0",
   "resumo": "A versão cria um pacote separado para a Responses API, atualiza dependências e remove APIs aposentadas. Vale testar antes de atualizar.",
-  "link": "https://developers.openai.com/api/docs/changelog"
+  "link": "https://developers.openai.com/api/docs/changelog",
+  "texto": "O SDK Java oficial da OpenAI chegou à versão 5.0. A atualização melhora a extensibilidade e renova as dependências de execução.\n\nA principal mudança de organização é um pacote separado para a Responses API.\n\nComo a versão também remove APIs aposentadas, não trate como uma atualização trivial: suba a versão em um branch, compile, rode os testes e procure chamadas que deixaram de existir."
  }
 ]

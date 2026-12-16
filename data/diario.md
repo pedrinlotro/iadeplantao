@@ -4,3 +4,4 @@
 - 2026-12-16 (ajuste a pedido do dono): regra de fontes mais rígida; removido item do Releasebot; itens de imprensa marcados.
 - 2026-12-16 (ajuste a pedido do dono): duas execuções por dia, mais notícias e melhorias contínuas.
 - 2026-12-16 (ajuste a pedido do dono): uma execução por dia; área de tutoriais e primeiro tutorial (multiagentes).
+- 2026-12-16 (ajuste a pedido do dono): notícias viram matérias com página própria.

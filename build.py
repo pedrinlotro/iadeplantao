@@ -1,5 +1,5 @@
 """Valida data/itens.json e gera docs/index.html. Sai com erro se algo estiver inválido."""
-import datetime as dt, html, json, pathlib, re
+import datetime as dt, html, json, pathlib, re, unicodedata
 import markdown
 
 RAIZ = pathlib.Path(__file__).parent
@@ -8,7 +8,7 @@ CATEGORIAS = {"Modelos", "Ferramentas", "Pesquisa", "Mercado"}
 itens = json.loads((RAIZ / "data/itens.json").read_text(encoding="utf-8"))
 links = set()
 for i in itens:
-    for campo in ("data", "titulo", "resumo", "categoria", "fonte", "link"):
+    for campo in ("data", "titulo", "resumo", "texto", "categoria", "fonte", "link"):
         assert i.get(campo), f"campo vazio: {campo} em {i}"
     assert i["categoria"] in CATEGORIAS, f"categoria inválida: {i['categoria']}"
     assert i["link"].startswith("https://"), f"link inválido: {i['link']}"
@@ -26,12 +26,17 @@ def data_br(d):
     return f"{dt.date.fromisoformat(d):%d/%m/%Y}"
 
 
+def slug(i):
+    base = unicodedata.normalize("NFKD", i["titulo"]).encode("ascii", "ignore").decode().lower()
+    return f'{i["data"]}-{re.sub(r"[^a-z0-9]+", "-", base).strip("-")[:70]}'
+
+
 def card(i, destaque=False):
     return (f'<article class="card{" destaque" if destaque else ""}" data-cat="{e(i["categoria"])}">'
             f'<div class="meta"><span class="tag {e(i["categoria"])}">{e(i["categoria"])}</span>'
             f'<time datetime="{e(i["data"])}">{data_br(i["data"])}</time></div>'
-            f'<h2><a href="{e(i["link"])}">{e(i["titulo"])}</a></h2><p>{e(i["resumo"])}</p>'
-            f'<span class="fonte">{"Via imprensa: " if i.get("imprensa") else ""}{e(i["fonte"])} ↗</span></article>')
+            f'<h2><a href="noticias/{slug(i)}.html">{e(i["titulo"])}</a></h2><p>{e(i["resumo"])}</p>'
+            f'<span class="fonte">{"Via imprensa: " if i.get("imprensa") else ""}{e(i["fonte"])} · Ler matéria →</span></article>')
 
 
 cards = "\n".join(card(i, n == 0) for n, i in enumerate(itens_pagina))
@@ -42,6 +47,22 @@ filtros = "".join(
 atualizado = data_br(itens_pagina[0]["data"]) if itens_pagina else "-"
 modelo = (RAIZ / "template.html").read_text(encoding="utf-8")
 estilo = re.search(r"<style>.*?</style>", modelo, re.S).group(0)
+
+(RAIZ / "docs/noticias").mkdir(exist_ok=True)
+for i in itens:
+    corpo = "".join(f"<p>{e(p)}</p>" for p in i["texto"].split("\n\n"))
+    origem = "Via imprensa: " if i.get("imprensa") else "Fonte original: "
+    (RAIZ / f"docs/noticias/{slug(i)}.html").write_text(
+        f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{e(i["titulo"])} · IA de Plantão</title>'
+        f'<meta name="description" content="{e(i["resumo"])}">{estilo}</head><body>'
+        f'<header><div class="caixa"><a class="logo" href="../"><i></i>IA de Plantão</a>'
+        f'<span class="status">{e(i["categoria"])} · {data_br(i["data"])}</span></div></header>'
+        f'<div class="caixa"><article class="texto"><h1>{e(i["titulo"])}</h1>{corpo}'
+        f'<p>{origem}<a href="{e(i["link"])}">{e(i["fonte"])}</a></p></article>'
+        f'<footer>Escrito por uma IA, sem revisão humana. Confira a fonte. · '
+        f'<a href="../">Voltar ao início</a></footer></div></body></html>', encoding="utf-8")
 
 (RAIZ / "docs/tutoriais").mkdir(exist_ok=True)
 tutoriais = []
