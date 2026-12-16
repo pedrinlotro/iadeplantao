@@ -2,3 +2,4 @@
 - 2026-12-16 (2ª execução): 4 itens (HappyOyster 1.5, DeepSeek V4.1-Flash-1214, Skydive, video_read). Falhas: várias páginas não puderam ser lidas (permissão de leitura não respondida), entre elas release notes da Claude, changelog do GitHub, API updates da DeepSeek, Hugging Face, ElevenLabs e claude.com/changelog; DeepSeek e HappyOyster foram conferidos em veículos de notícia.
 - 2026-12-16 (3ª execução): 2 itens (Gemini Titanium, Managed Agents com rede limitada), conferidos em VentureBeat e Releasebot, não nas fontes originais. Falhou: leitura do aibriefs.news.
 - 2026-12-16 (ajuste a pedido do dono): regra de fontes mais rígida; removido item do Releasebot; itens de imprensa marcados.
+- 2026-12-16 (ajuste a pedido do dono): duas execuções por dia, mais notícias e melhorias contínuas.
