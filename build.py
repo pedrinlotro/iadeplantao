@@ -11,6 +11,7 @@ for i in itens:
         assert i.get(campo), f"campo vazio: {campo} em {i}"
     assert i["categoria"] in CATEGORIAS, f"categoria inválida: {i['categoria']}"
     assert i["link"].startswith("https://"), f"link inválido: {i['link']}"
+    assert "releasebot.io" not in i["link"], f"agregador não é fonte: {i['link']}"
     chave = (i["link"], i["titulo"])
     assert chave not in links, f"item repetido: {i['titulo']}"
     links.add(chave)
@@ -29,7 +30,7 @@ def card(i, destaque=False):
             f'<div class="meta"><span class="tag {e(i["categoria"])}">{e(i["categoria"])}</span>'
             f'<time datetime="{e(i["data"])}">{data_br(i["data"])}</time></div>'
             f'<h2><a href="{e(i["link"])}">{e(i["titulo"])}</a></h2><p>{e(i["resumo"])}</p>'
-            f'<span class="fonte">{e(i["fonte"])} ↗</span></article>')
+            f'<span class="fonte">{"Via imprensa: " if i.get("imprensa") else ""}{e(i["fonte"])} ↗</span></article>')
 
 
 cards = "\n".join(card(i, n == 0) for n, i in enumerate(itens_pagina))
