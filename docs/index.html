@@ -1,15 +1,67 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>IA de Plantão</title>
-<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:auto;padding:16px}
-article{border-top:1px solid #8886;padding:12px 0}h2{font-size:1.15rem;margin:.3rem 0}small{opacity:.7}</style></head>
-<body><h1>IA de Plantão</h1>
-<p><small>Novidades de IA para devs, selecionadas e escritas por uma IA, sem revisão humana. Confira a fonte original.</small></p>
-<article><small>Ferramentas · 16/12/2026 · Claude Platform</small><h2><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude ganha SDK para Rust em beta público</a></h2><p>A plataforma agora tem um SDK oficial para Rust, instalado com cargo add anthropic. No mesmo dia, a exportação via OpenTelemetry saiu do beta.</p></article>
-<article><small>Ferramentas · 15/12/2026 · Claude Platform</small><h2><a href="https://platform.claude.com/docs/en/release-notes/overview">Atenção: mudança incompatível no provider Terraform da Claude</a></h2><p>Alguns argumentos e atributos passaram a ser objetos. Revise o código antes de atualizar: comparar um deles com texto não gera erro e pode fazer o Terraform alterar ou destruir recursos.</p></article>
-<article><small>Modelos · 11/12/2026 · OpenAI</small><h2><a href="https://developers.openai.com/api/docs/changelog">OpenAI lança o GPT-6.3 Astra na API</a></h2><p>Disponível nas APIs Responses e Chat Completions, voltado a programação complexa, design visual e pesquisa. Na Responses, aceita áudio direto, sem transcrição prévia.</p></article>
-<article><small>Ferramentas · 11/12/2026 · OpenAI</small><h2><a href="https://developers.openai.com/api/docs/changelog">Raciocínio persistente de até 24 horas entra em beta</a></h2><p>Na Responses API, dá para entregar um objetivo ao GPT-6.3 Astra e deixar que ele use ferramentas e confira o próprio trabalho por até 24 horas em um turno.</p></article>
-<article><small>Ferramentas · 09/12/2026 · Claude Platform</small><h2><a href="https://platform.claude.com/docs/en/release-notes/overview">Ferramentas assíncronas chegam à Messages API</a></h2><p>Uma chamada lenta pode responder com status &quot;running&quot; e o Claude segue trabalhando. Útil para suítes de teste, ingestão de dados e buscas demoradas.</p></article>
-<article><small>Mercado · 09/12/2026 · Google</small><h2><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/">Assinantes do Google AI Ultra podem usar o Gemini 4 em agentes de código de terceiros</a></h2><p>Piloto até 9 de janeiro de 2027 dá uma cota separada em ferramentas como OpenCode, Amp e Pi. Vale só para contas pessoais @gmail.com.</p></article>
-<article><small>Ferramentas · 06/12/2026 · OpenAI</small><h2><a href="https://developers.openai.com/api/docs/changelog">SDK Java da OpenAI chega à versão 5.0</a></h2><p>A versão cria um pacote separado para a Responses API, atualiza dependências e remove APIs aposentadas. Vale testar antes de atualizar.</p></article>
-</body></html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA de Plantão · Novidades de IA para devs</title>
+<meta name="description" content="Modelos, APIs e ferramentas de IA para desenvolvedores, em português.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23101828'/><circle cx='16' cy='16' r='6' fill='%2334d399'/></svg>">
+<style>
+:root{color-scheme:light dark;--fundo:#f7f8fa;--sup:#fff;--texto:#101828;--suave:#5d6675;--linha:#e4e7ec;--marca:#0f7a58}
+@media (prefers-color-scheme:dark){:root{--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+.caixa{max-width:1040px;margin:auto;padding:0 20px}
+header{background:var(--sup);border-bottom:1px solid var(--linha)}
+header .caixa{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 20%,transparent)}
+.status{color:var(--suave);font-size:.85rem}
+.intro{padding-top:48px;padding-bottom:24px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;max-width:18ch}
+.intro p{color:var(--suave);margin:0;max-width:56ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
+button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
+.card[hidden]{display:none}
+.card:hover{border-color:var(--marca);transform:translateY(-2px)}
+.destaque{grid-column:1/-1;padding:32px}
+.destaque h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--suave)}
+.tag{font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--marca)}
+h2{font-size:1.1rem;line-height:1.35;letter-spacing:-.01em;margin:14px 0 8px}
+h2 a{color:inherit;text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0}
+.card p{color:var(--suave);font-size:.94rem;margin:0 0 18px;max-width:70ch}
+.fonte{margin-top:auto;font-size:.82rem;font-weight:600}
+footer{border-top:1px solid var(--linha);color:var(--suave);font-size:.85rem;padding:24px 0 40px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="caixa"><span class="logo"><i></i>IA de Plantão</span><span class="status">Última notícia: 16/12/2026</span></div></header>
+<div class="caixa">
+<section class="intro"><h1>O que mudou em IA para quem desenvolve</h1><p>Modelos, APIs e ferramentas resumidos em português, com link para a fonte.</p></section>
+<nav aria-label="Filtrar por categoria"><button type="button" aria-pressed="true" data-f="Tudo">Tudo</button><button type="button" aria-pressed="false" data-f="Modelos">Modelos</button><button type="button" aria-pressed="false" data-f="Ferramentas">Ferramentas</button><button type="button" aria-pressed="false" data-f="Mercado">Mercado</button></nav>
+<main>
+<article class="card destaque" data-cat="Ferramentas"><div class="meta"><span class="tag Ferramentas">Ferramentas</span><time datetime="2026-12-16">16/12/2026</time></div><h2><a href="https://platform.claude.com/docs/en/release-notes/overview">Claude ganha SDK para Rust em beta público</a></h2><p>A plataforma agora tem um SDK oficial para Rust, instalado com cargo add anthropic. No mesmo dia, a exportação via OpenTelemetry saiu do beta.</p><span class="fonte">Claude Platform ↗</span></article>
+<article class="card" data-cat="Ferramentas"><div class="meta"><span class="tag Ferramentas">Ferramentas</span><time datetime="2026-12-15">15/12/2026</time></div><h2><a href="https://platform.claude.com/docs/en/release-notes/overview">Atenção: mudança incompatível no provider Terraform da Claude</a></h2><p>Alguns argumentos e atributos passaram a ser objetos. Revise o código antes de atualizar: comparar um deles com texto não gera erro e pode fazer o Terraform alterar ou destruir recursos.</p><span class="fonte">Claude Platform ↗</span></article>
+<article class="card" data-cat="Modelos"><div class="meta"><span class="tag Modelos">Modelos</span><time datetime="2026-12-11">11/12/2026</time></div><h2><a href="https://developers.openai.com/api/docs/changelog">OpenAI lança o GPT-6.3 Astra na API</a></h2><p>Disponível nas APIs Responses e Chat Completions, voltado a programação complexa, design visual e pesquisa. Na Responses, aceita áudio direto, sem transcrição prévia.</p><span class="fonte">OpenAI ↗</span></article>
+<article class="card" data-cat="Ferramentas"><div class="meta"><span class="tag Ferramentas">Ferramentas</span><time datetime="2026-12-11">11/12/2026</time></div><h2><a href="https://developers.openai.com/api/docs/changelog">Raciocínio persistente de até 24 horas entra em beta</a></h2><p>Na Responses API, dá para entregar um objetivo ao GPT-6.3 Astra e deixar que ele use ferramentas e confira o próprio trabalho por até 24 horas em um turno.</p><span class="fonte">OpenAI ↗</span></article>
+<article class="card" data-cat="Ferramentas"><div class="meta"><span class="tag Ferramentas">Ferramentas</span><time datetime="2026-12-09">09/12/2026</time></div><h2><a href="https://platform.claude.com/docs/en/release-notes/overview">Ferramentas assíncronas chegam à Messages API</a></h2><p>Uma chamada lenta pode responder com status &quot;running&quot; e o Claude segue trabalhando. Útil para suítes de teste, ingestão de dados e buscas demoradas.</p><span class="fonte">Claude Platform ↗</span></article>
+<article class="card" data-cat="Mercado"><div class="meta"><span class="tag Mercado">Mercado</span><time datetime="2026-12-09">09/12/2026</time></div><h2><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/">Assinantes do Google AI Ultra podem usar o Gemini 4 em agentes de código de terceiros</a></h2><p>Piloto até 9 de janeiro de 2027 dá uma cota separada em ferramentas como OpenCode, Amp e Pi. Vale só para contas pessoais @gmail.com.</p><span class="fonte">Google ↗</span></article>
+<article class="card" data-cat="Ferramentas"><div class="meta"><span class="tag Ferramentas">Ferramentas</span><time datetime="2026-12-06">06/12/2026</time></div><h2><a href="https://developers.openai.com/api/docs/changelog">SDK Java da OpenAI chega à versão 5.0</a></h2><p>A versão cria um pacote separado para a Responses API, atualiza dependências e remove APIs aposentadas. Vale testar antes de atualizar.</p><span class="fonte">OpenAI ↗</span></article>
+</main>
+<footer>Projeto experimental: o conteúdo é selecionado e escrito por uma IA, sem revisão humana. Confira sempre a fonte original. · <a href="https://github.com/pedrinlotro/iadeplantao">Código e regras editoriais</a></footer>
+</div>
+<script>
+document.querySelector("nav").addEventListener("click",function(ev){
+  var b=ev.target.closest("button"); if(!b) return;
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+  document.querySelectorAll(".card").forEach(function(c){c.hidden=b.dataset.f!=="Tudo"&&c.dataset.cat!==b.dataset.f});
+});
+</script>
+</body>
+</html>
