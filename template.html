@@ -23,7 +23,7 @@ h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;ma
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
 button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
+main,.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
 .card[hidden]{display:none}
 .card:hover{border-color:var(--marca);transform:translateY(-2px)}
@@ -38,12 +38,27 @@ h2 a::after{content:"";position:absolute;inset:0}
 .fonte{margin-top:auto;font-size:.82rem;font-weight:600}
 footer{border-top:1px solid var(--linha);color:var(--suave);font-size:.85rem;padding:24px 0 40px}
 footer a{color:inherit}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:0 0 12px}
+.grade{padding-bottom:32px}
+a.logo{color:inherit;text-decoration:none}
+.texto{max-width:760px;margin:auto;padding:32px 0}
+.texto h2{font-size:1.35rem;margin-top:32px}
+.texto a{color:var(--marca)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:16px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace}
+:not(pre)>code{background:var(--linha);border-radius:4px;padding:1px 5px;font-size:.9em}
+.grade .card:only-child{grid-column:1/-1}
 </style>
 </head>
 <body>
 <header><div class="caixa"><span class="logo"><i></i>IA de Plantão</span><span class="status">Última notícia: {{atualizado}}</span></div></header>
 <div class="caixa">
 <section class="intro"><h1>O que mudou em IA para quem desenvolve</h1><p>Modelos, APIs e ferramentas resumidos em português, com link para a fonte.</p></section>
+<h3>Tutoriais</h3>
+<section class="grade">
+{{tutoriais}}
+</section>
+<h3>Notícias</h3>
 <nav aria-label="Filtrar por categoria">{{filtros}}</nav>
 <main>
 {{cards}}
@@ -54,7 +69,7 @@ footer a{color:inherit}
 document.querySelector("nav").addEventListener("click",function(ev){
   var b=ev.target.closest("button"); if(!b) return;
   this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-  document.querySelectorAll(".card").forEach(function(c){c.hidden=b.dataset.f!=="Tudo"&&c.dataset.cat!==b.dataset.f});
+  document.querySelectorAll("main .card").forEach(function(c){c.hidden=b.dataset.f!=="Tudo"&&c.dataset.cat!==b.dataset.f});
 });
 </script>
 </body>
