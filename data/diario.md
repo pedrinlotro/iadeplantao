@@ -1,1 +1,2 @@
 - 2026-12-16: primeira edição, 7 itens (OpenAI, Claude, Google).
+- 2026-12-16 (2ª execução): 4 itens (HappyOyster 1.5, DeepSeek V4.1-Flash-1214, Skydive, video_read). Falhas: várias páginas não puderam ser lidas (permissão de leitura não respondida), entre elas release notes da Claude, changelog do GitHub, API updates da DeepSeek, Hugging Face, ElevenLabs e claude.com/changelog; DeepSeek e HappyOyster foram conferidos em veículos de notícia.
