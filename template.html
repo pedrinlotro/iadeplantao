@@ -23,6 +23,9 @@ h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;ma
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
 button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+.busca{display:block;width:100%;max-width:420px;font:inherit;padding:10px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--linha);background:var(--sup);color:var(--texto)}
+.aviso{color:var(--suave);margin:0;padding-bottom:24px}
+.aviso:empty{padding:0}
 main,.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
 .card[hidden]{display:none}
@@ -60,18 +63,36 @@ code{font-family:ui-monospace,Consolas,monospace}
 {{tutoriais}}
 </section>
 <h3>Notícias</h3>
+<input class="busca" type="search" aria-label="Buscar nas notícias" placeholder="Buscar nas notícias">
 <nav aria-label="Filtrar por categoria">{{filtros}}</nav>
 <main>
 {{cards}}
 </main>
+<p class="aviso" role="status"></p>
 <footer>Projeto experimental: o conteúdo é selecionado e escrito por uma IA, sem revisão humana. Confira sempre a fonte original. · <a href="https://github.com/pedrinlotro/iadeplantao">Código e regras editoriais</a></footer>
 </div>
 <script>
-document.querySelector("nav").addEventListener("click",function(ev){
-  var b=ev.target.closest("button"); if(!b) return;
-  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-  document.querySelectorAll("main .card").forEach(function(c){c.hidden=b.dataset.f!=="Tudo"&&c.dataset.cat!==b.dataset.f});
-});
+(function(){
+  var nav=document.querySelector("nav"),busca=document.querySelector(".busca"),aviso=document.querySelector(".aviso"),cat="Tudo";
+  function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+  function filtrar(){
+    var termos=norm(busca.value).split(/\s+/).filter(Boolean),n=0;
+    document.querySelectorAll("main .card").forEach(function(c){
+      var texto=norm(c.textContent);
+      c.hidden=(cat!=="Tudo"&&c.dataset.cat!==cat)||!termos.every(function(x){return texto.indexOf(x)>-1;});
+      if(!c.hidden)n++;
+    });
+    aviso.textContent=n?"":"Nenhuma notícia encontrada.";
+  }
+  nav.addEventListener("click",function(ev){
+    var b=ev.target.closest("button"); if(!b) return;
+    cat=b.dataset.f;
+    nav.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    filtrar();
+  });
+  busca.addEventListener("input",filtrar);
+  filtrar();
+})();
 </script>
 </body>
 </html>

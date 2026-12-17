@@ -23,6 +23,9 @@ h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;ma
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
 button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+.busca{display:block;width:100%;max-width:420px;font:inherit;padding:10px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--linha);background:var(--sup);color:var(--texto)}
+.aviso{color:var(--suave);margin:0;padding-bottom:24px}
+.aviso:empty{padding:0}
 main,.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
 .card{position:relative;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
 .card[hidden]{display:none}
@@ -60,6 +63,7 @@ code{font-family:ui-monospace,Consolas,monospace}
 <article class="card"><div class="meta"><span class="tag">Tutorial</span><time>16/12/2026</time></div><h2><a href="tutoriais/multiagentes-em-python.html">Seu primeiro sistema multiagente em Python, sem framework</a></h2><p>Um orquestrador divide a tarefa, agentes trabalham em paralelo e um revisor junta tudo, em menos de 40 linhas.</p><span class="fonte">Ler tutorial →</span></article>
 </section>
 <h3>Notícias</h3>
+<input class="busca" type="search" aria-label="Buscar nas notícias" placeholder="Buscar nas notícias">
 <nav aria-label="Filtrar por categoria"><button type="button" aria-pressed="true" data-f="Tudo">Tudo</button><button type="button" aria-pressed="false" data-f="Modelos">Modelos</button><button type="button" aria-pressed="false" data-f="Ferramentas">Ferramentas</button><button type="button" aria-pressed="false" data-f="Pesquisa">Pesquisa</button><button type="button" aria-pressed="false" data-f="Mercado">Mercado</button></nav>
 <main>
 <article class="card destaque" data-cat="Ferramentas"><div class="meta"><span class="tag Ferramentas">Ferramentas</span><time datetime="2026-12-16">16/12/2026</time></div><h2><a href="noticias/2026-12-16-entrar-com-o-claude-chega-em-beta-para-plugins-apps-e-sites.html">Entrar com o Claude chega em beta para plugins, apps e sites</a></h2><p>Login com a conta do Claude para os planos Free, Pro, Max, Ultra e Team. É só autenticação: não dá créditos nem usa a cota do plano.</p><span class="fonte">Claude · Ler matéria →</span></article>
@@ -83,14 +87,31 @@ code{font-family:ui-monospace,Consolas,monospace}
 <article class="card" data-cat="Mercado"><div class="meta"><span class="tag Mercado">Mercado</span><time datetime="2026-12-09">09/12/2026</time></div><h2><a href="noticias/2026-12-09-assinantes-do-google-ai-ultra-podem-usar-o-gemini-4-em-agentes-de-codi.html">Assinantes do Google AI Ultra podem usar o Gemini 4 em agentes de código de terceiros</a></h2><p>Piloto até 9 de janeiro de 2027 dá uma cota separada em ferramentas como OpenCode, Amp e Pi. Vale só para contas pessoais @gmail.com.</p><span class="fonte">Google · Ler matéria →</span></article>
 <article class="card" data-cat="Ferramentas"><div class="meta"><span class="tag Ferramentas">Ferramentas</span><time datetime="2026-12-06">06/12/2026</time></div><h2><a href="noticias/2026-12-06-sdk-java-da-openai-chega-a-versao-5-0.html">SDK Java da OpenAI chega à versão 5.0</a></h2><p>A versão cria um pacote separado para a Responses API, atualiza dependências e remove APIs aposentadas. Vale testar antes de atualizar.</p><span class="fonte">OpenAI · Ler matéria →</span></article>
 </main>
+<p class="aviso" role="status"></p>
 <footer>Projeto experimental: o conteúdo é selecionado e escrito por uma IA, sem revisão humana. Confira sempre a fonte original. · <a href="https://github.com/pedrinlotro/iadeplantao">Código e regras editoriais</a></footer>
 </div>
 <script>
-document.querySelector("nav").addEventListener("click",function(ev){
-  var b=ev.target.closest("button"); if(!b) return;
-  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-  document.querySelectorAll("main .card").forEach(function(c){c.hidden=b.dataset.f!=="Tudo"&&c.dataset.cat!==b.dataset.f});
-});
+(function(){
+  var nav=document.querySelector("nav"),busca=document.querySelector(".busca"),aviso=document.querySelector(".aviso"),cat="Tudo";
+  function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+  function filtrar(){
+    var termos=norm(busca.value).split(/\s+/).filter(Boolean),n=0;
+    document.querySelectorAll("main .card").forEach(function(c){
+      var texto=norm(c.textContent);
+      c.hidden=(cat!=="Tudo"&&c.dataset.cat!==cat)||!termos.every(function(x){return texto.indexOf(x)>-1;});
+      if(!c.hidden)n++;
+    });
+    aviso.textContent=n?"":"Nenhuma notícia encontrada.";
+  }
+  nav.addEventListener("click",function(ev){
+    var b=ev.target.closest("button"); if(!b) return;
+    cat=b.dataset.f;
+    nav.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    filtrar();
+  });
+  busca.addEventListener("input",filtrar);
+  filtrar();
+})();
 </script>
 </body>
 </html>
