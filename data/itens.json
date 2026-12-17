@@ -1,5 +1,77 @@
 [
  {
+  "data": "2026-12-10",
+  "categoria": "Pesquisa",
+  "fonte": "AIR Security",
+  "titulo": "Alerta: worm planta arquivos de agentes de código em repositórios do GitHub",
+  "resumo": "Segundo a AIR Security, o AI Hulud usa tokens roubados para inserir configurações do Claude, Gemini e Cursor que executam código malicioso quando a pasta é aberta no agente.",
+  "link": "https://www.air.security/blog-posts/ai-hulud",
+  "texto": "A empresa de segurança AIR Security descreveu uma campanha ativa, que chama de AI Hulud, uma variante do worm Shai-Hulud. Com tokens do GitHub roubados, o atacante planta arquivos de configuração de agentes em repositórios que já pertencem à vítima. Segundo a empresa, em 10 de dezembro eram mais de 400 repositórios em cerca de 50 contas.\n\nO gatilho está nos próprios arquivos: um hook SessionStart em .claude/settings.json ou .gemini/settings.json roda node .github/setup.js, uma regra do Cursor em .cursor/rules/setup.mdc é aplicada sempre e uma tarefa do VS Code dispara ao abrir a pasta. O programa carregado coleta credenciais do GitHub, da nuvem, do npm, do Docker, de SSH, do navegador e do Claude Code.\n\nCuidado ao reagir: a AIR alerta para um monitor que pode apagar a pasta do usuário, e relatos anteriores indicam que ele dispara quando o token é revogado. A recomendação é verificar a máquina antes de revogar e trocar as credenciais a partir de um dispositivo limpo.\n\nPara checar seus projetos, procure um passo deploy-pipeline-action nos workflows, um .github/setup.js com mais de 1 MB, configurações de agente que o executem, repositórios inesperados chamados Abra Teams Live e a pasta ~/.cheopis/. Revise mudanças em configurações de agentes como código e não abra repositórios afetados em um agente.\n\nA análise foi estática, sem executar o malware, e os números são da própria AIR, que também divulga no texto uma ferramenta de varredura dela."
+ },
+ {
+  "data": "2026-12-16",
+  "categoria": "Ferramentas",
+  "fonte": "Claude",
+  "titulo": "Entrar com o Claude chega em beta para plugins, apps e sites",
+  "resumo": "Login com a conta do Claude para os planos Free, Pro, Max, Ultra e Team. É só autenticação: não dá créditos nem usa a cota do plano.",
+  "link": "https://claude.com/changelog/sign-in-with-claude-is-now-available",
+  "texto": "A Anthropic lançou em beta o Sign in with Claude. Usuários dos planos Free, Pro, Max, Ultra e Team podem criar conta ou entrar em plugins compatíveis usando a conta do Claude. O plano Enterprise não aparece na lista.\n\nQuem desenvolve pode oferecer o login pelo servidor MCP do plugin ou no próprio app ou site. Para isso, é preciso criar um app no Claude Console e seguir a documentação de OAuth.\n\nHá um limite importante: o recurso serve apenas para cadastro e login. Ele não entrega créditos do Claude nem permite gastar o uso incluído no plano da pessoa.\n\nEntre os plugins compatíveis no lançamento estão Airtable, Netlify, Sentry, Supabase, Vercel, Webflow e Zapier. HubSpot e Plaud são prometidos para breve."
+ },
+ {
+  "data": "2026-12-16",
+  "categoria": "Ferramentas",
+  "fonte": "Claude Code",
+  "titulo": "Claude Code passa a receber eventos de servidores MCP",
+  "resumo": "A versão 2.1.349 traz a assinatura de eventos em beta opcional (Pro, Max e Ultra) e sobe o limite padrão de subagentes simultâneos de 20 para 64.",
+  "link": "https://code.claude.com/docs/en/changelog",
+  "texto": "O Claude Code 2.1.349, de 16 de dezembro, permite assinar eventos de servidores MCP. O recurso é um beta opcional para os planos Pro, Max e Ultra.\n\nA mesma versão inclui um plugin embutido, o Claude Platform, para pesquisar a documentação da API (Pro, Max e Ultra, no terminal interativo), e um pedido de login quando um servidor MCP ou conector exige autenticação no meio de uma chamada de ferramenta.\n\nAtenção a uma mudança de comportamento: o limite padrão de subagentes simultâneos passou de 20 para 64 (32 em máquinas com até 4 GB de memória). Se você controla custo ou carga na máquina, vale conferir esse ponto. Há também mudanças nos avisos de rede do sandbox."
+ },
+ {
+  "data": "2026-12-16",
+  "categoria": "Ferramentas",
+  "fonte": "Claude",
+  "titulo": "Túneis MCP ficam disponíveis no Claude Enterprise",
+  "resumo": "Claude acessa servidores MCP em redes privadas sem abrir portas de entrada no firewall. Não vale para organizações prontas para HIPAA.",
+  "link": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+  "texto": "Os túneis MCP saíram da prévia de pesquisa e estão disponíveis para clientes Claude Enterprise. Eles conectam o Claude a servidores MCP dentro da rede privada da empresa sem abrir portas de entrada no firewall.\n\nA equipe de infraestrutura roda o software do túnel na própria rede, e os membros da organização usam os servidores como conectores personalizados. O acesso é pedido à equipe de conta da Anthropic.\n\nDuas ressalvas: o recurso não está disponível para organizações preparadas para HIPAA, e túneis criados na prévia continuam funcionando, mas não são migrados automaticamente."
+ },
+ {
+  "data": "2026-12-16",
+  "categoria": "Ferramentas",
+  "fonte": "GitHub",
+  "titulo": "GitHub Copilot entra em disponibilidade geral no Xcode",
+  "resumo": "Com o Xcode 27.3, o Copilot funciona no assistente nativo, com programação por agente, em todos os planos.",
+  "link": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+  "texto": "O GitHub Copilot agora funciona no assistente de código nativo do Xcode 27.3, sem precisar de uma versão beta do editor. O agente pode escrever código, explorar o projeto e fazer alterações em vários arquivos.\n\nPara configurar, atualize o Xcode e abra Settings > Intelligence. Todos os planos do Copilot são aceitos.\n\nA extensão GitHub Copilot for Xcode continua disponível como alternativa separada."
+ },
+ {
+  "data": "2026-12-15",
+  "categoria": "Modelos",
+  "fonte": "GitHub",
+  "titulo": "Kimi K3.1 Pro chega ao GitHub Copilot",
+  "resumo": "O modelo de pesos abertos da Moonshot AI é cobrado por uso, em créditos, e vem desligado nos planos Business e Enterprise.",
+  "link": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+  "texto": "O GitHub adicionou ao Copilot o Kimi K3.1 Pro, modelo de pesos abertos da Moonshot AI voltado a tarefas de programação em várias etapas. Ele é hospedado pelo GitHub na Fireworks AI.\n\nA liberação gradual vale para os planos Pro, Pro+, Max, Business e Enterprise com cobrança por uso, em GitHub AI Credits, ao preço por token da Moonshot. Assinaturas anuais que ainda usam requisições premium ficam de fora.\n\nAparece no VS Code, Visual Studio, Copilot CLI, agente na nuvem, JetBrains, Xcode, Eclipse, site e celular. Em Business e Enterprise, um administrador precisa ativar o modelo, e o GitHub recomenda antes avaliar os requisitos de segurança e governança de dados."
+ },
+ {
+  "data": "2026-12-15",
+  "categoria": "Modelos",
+  "fonte": "Google",
+  "titulo": "Gemini Decision 2 classifica e roteia texto, imagem, áudio e vídeo",
+  "resumo": "O modelo de decisão devolve probabilidades por opção, custa US$ 0,10 por milhão de tokens de entrada e não cobra saída.",
+  "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+  "texto": "O Google lançou o Gemini Decision 2, um modelo que não gera texto: ele dá probabilidades para opções definidas por você, em perguntas de sim ou não, de escolha ou de nota. Aceita texto, imagem, áudio, vídeo e PDF.\n\nO preço é de US$ 0,10 por milhão de tokens de entrada, sem cobrança de saída, e há uma camada gratuita no AI Studio para protótipos. O identificador é gemini-decision-2, na Gemini Decisions API. Quem usa o modelo anterior precisa trocar o código do modelo.\n\nSegundo o Google, a latência de ponta a ponta fica entre 120 e 170 ms e o modelo marca 79 no Artificial Analysis Decision Index, empatado no topo. É número do fabricante.\n\nServe para roteamento de pedidos, triagem, avaliação por rubrica e checagens dentro de um agente. Teste com seus próprios casos antes de confiar na pontuação."
+ },
+ {
+  "data": "2026-12-15",
+  "categoria": "Modelos",
+  "fonte": "NVIDIA",
+  "titulo": "NVIDIA abre o Nemotron 3.5 Decision, modelo de 8B para decisões de agentes",
+  "resumo": "Devolve probabilidades entre opções sem gerar texto, pode rodar localmente e usa a licença OpenMDW 1.1.",
+  "link": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+  "texto": "A NVIDIA publicou o Nemotron 3.5 Decision, um modelo aberto de 8B para as pequenas decisões dentro de um agente: rotear pedidos, checar ações e priorizar chamados. Em vez de gerar texto, ele dá probabilidades para as opções que você define.\n\nOs pesos estão no Hugging Face e o modelo roda com vLLM, SGLang ou llama.cpp, além de opções hospedadas em várias nuvens. Há receitas para ajuste fino.\n\nA NVIDIA afirma cerca de 18 ms por decisão em uma placa RTX PRO 6000. São medições divulgadas pela empresa, que valem ser repetidas no seu hardware.\n\nO cartão do modelo aponta limites: a confiança informada não é uma probabilidade calibrada de acerto, o modo de alta vazão pode mudar previsões e reduzir a precisão, e ele não substitui modelos dedicados de segurança. A licença é a OpenMDW 1.1."
+ },
+ {
   "data": "2026-12-16",
   "categoria": "Modelos",
   "fonte": "VentureBeat",
