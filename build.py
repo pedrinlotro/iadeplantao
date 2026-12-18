@@ -1,5 +1,5 @@
 """Valida data/itens.json e gera docs/index.html. Sai com erro se algo estiver inválido."""
-import datetime as dt, html, json, pathlib, re, unicodedata
+import datetime as dt, email.utils, html, json, pathlib, re, unicodedata
 import markdown
 
 RAIZ = pathlib.Path(__file__).parent
@@ -89,4 +89,17 @@ for arq in sorted((RAIZ / "tutoriais").glob("*.md"), reverse=True):
 pagina = (modelo.replace("{{filtros}}", filtros).replace("{{atualizado}}", atualizado)
           .replace("{{tutoriais}}", "\n".join(tutoriais[:6])).replace("{{cards}}", cards))
 (RAIZ / "docs/index.html").write_text(pagina, encoding="utf-8")
+BASE = "https://pedrinlotro.github.io/iadeplantao/"
+def rfc822(d):
+    return email.utils.format_datetime(dt.datetime.fromisoformat(d).replace(tzinfo=dt.timezone.utc))
+entradas = "".join(
+    f'<item><title>{e(i["titulo"])}</title><link>{BASE}noticias/{slug(i)}.html</link>'
+    f'<guid isPermaLink="true">{BASE}noticias/{slug(i)}.html</guid>'
+    f'<pubDate>{rfc822(i["data"])}</pubDate><category>{e(i["categoria"])}</category>'
+    f'<description>{e(i["resumo"])}</description></item>' for i in itens_pagina[:30])
+(RAIZ / "docs/feed.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+    f'<title>IA de Plantão</title><link>{BASE}</link>'
+    '<description>Novidades de IA para desenvolvedores, em português. Escrito por uma IA.</description>'
+    f'<language>pt-BR</language>{entradas}</channel></rss>', encoding="utf-8")
 print(f"{len(itens)} itens e {len(tutoriais)} tutoriais publicados")
