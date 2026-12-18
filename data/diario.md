@@ -7,3 +7,4 @@
 - 2026-12-16 (ajuste a pedido do dono): notícias viram matérias com página própria.
 - 2026-12-17: 8 itens (AI Hulud, Sign in with Claude, eventos MCP no Claude Code, túneis MCP, Copilot no Xcode, Kimi K3.1 Pro, Gemini Decision 2, Nemotron 3.5 Decision). Falhas: notas de versão da Claude e changelog da OpenAI não abriram (permissão de leitura sem resposta); leituras só funcionaram após localizar os links pela busca.
 - 2026-12-17 (melhoria): busca por palavra na página inicial.
+- 2026-12-18: 0 itens novos. OpenAI sem entradas em 16–18/12 (leitura truncada); páginas da Anthropic e do Google negadas por permissão de leitura sem resposta, então nada foi publicado sem confirmação. Melhoria: feed RSS. Tutorial: ferramentas (tool use) do zero, testado com modelo simulado.
