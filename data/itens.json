@@ -181,5 +181,32 @@
   "resumo": "A versão cria um pacote separado para a Responses API, atualiza dependências e remove APIs aposentadas. Vale testar antes de atualizar.",
   "link": "https://developers.openai.com/api/docs/changelog",
   "texto": "O SDK Java oficial da OpenAI chegou à versão 5.0. A atualização melhora a extensibilidade e renova as dependências de execução.\n\nA principal mudança de organização é um pacote separado para a Responses API.\n\nComo a versão também remove APIs aposentadas, não trate como uma atualização trivial: suba a versão em um branch, compile, rode os testes e procure chamadas que deixaram de existir."
+ },
+ {
+  "data": "2026-12-18",
+  "categoria": "Ferramentas",
+  "fonte": "OpenAI",
+  "titulo": "GPT-Live-1.2 aceita vídeo ao vivo e ganha dez vozes novas",
+  "resumo": "A API de sessões ao vivo da OpenAI passa a receber vídeo durante a conversa por voz. Entram dez vozes em mandarim, espanhol, turco, coreano, inglês indiano e árabe egípcio.",
+  "link": "https://developers.openai.com/api/docs/changelog.md",
+  "texto": "A OpenAI atualizou a API de sessões ao vivo (v1/live/sessions) com o modelo gpt-live-1.2. A novidade central é que ele aceita vídeo ao vivo enquanto a conversa por voz acontece. Para usar, basta definir session.model como gpt-live-1.2 e incluir o vídeo na oferta WebRTC.\n\nO changelog também lista dez vozes novas, escolhidas em session.audio.output.voice na criação da sessão: tanyang e bailin (mandarim), senda e lino (espanhol da Espanha), yaz e orkun (turco), sandeul (coreano), aabha (inglês indiano) e yomna e nader (árabe egípcio).\n\nHá ainda dois ajustes de configuração. Com delegação para a Responses API, definir session.delegation.responses.include_input_audio como true envia o áudio do último turno do usuário junto com a transcrição. E session.speech_eagerness controla o quanto o modelo espera antes de responder: \"low\" dá mais tempo para a pessoa terminar de falar, \"high\" antecipa as respostas, e o padrão é \"medium\".\n\nPara quem desenvolve assistentes de voz, o ganho prático é poder mostrar a câmera ao agente e atender públicos em mais idiomas e sotaques sem trocar de provedor. A entrada do changelog não detalha preços nem limites do vídeo, então vale consultar a página do modelo antes de planejar custos."
+ },
+ {
+  "data": "2026-12-16",
+  "categoria": "Pesquisa",
+  "fonte": "Anthropic",
+  "titulo": "Anthropic amplia o Model Hardware Standard com a Arm para agentes operarem dispositivos físicos",
+  "resumo": "O padrão, ainda em prévia de pesquisa, define como agentes de IA operam dispositivos com segurança. A Anthropic diz que pretende abri-lo como código aberto.",
+  "link": "https://www.anthropic.com/news/model-hardware-standard-arm",
+  "texto": "A Anthropic anunciou, em parceria com a Arm e o HHMI Janelia Research Campus, uma ampliação do Model Hardware Standard (MHS), uma especificação para que agentes de IA operem dispositivos físicos com segurança. O padrão está em prévia de pesquisa.\n\nSegundo a empresa, o trabalho com a Arm permitiu sair de dispositivos isolados para frotas grandes, em que agentes encontram e operam vários aparelhos em uma rede. O MHS também funciona em hardware pequeno: a Anthropic afirma que ele pode rodar no chip de um sensor de temperatura.\n\nO anúncio cita outros participantes. A Infineon torna seus chips compatíveis com o MHS, e a NXP estuda incluí-lo no software de IA que oferece a fabricantes. A Universal Robots usou o padrão para que agentes programem seus robôs respeitando os limites de segurança de cada um. A AWS adiciona suporte ao Strands Agents, e a Oracle estuda usá-lo para agentes em sua nuvem coordenarem robôs.\n\nA Anthropic diz que prepara a abertura do padrão como código aberto, mas não informa data. O texto também não traz preços nem prazos de entrega. Para quem desenvolve, é um sinal de que o uso de ferramentas por agentes caminha para laboratórios, robótica e dispositivos, e vale acompanhar a especificação quando for publicada."
+ },
+ {
+  "data": "2026-12-17",
+  "categoria": "Pesquisa",
+  "fonte": "Anthropic",
+  "titulo": "Claude Conjectures: catálogo aberto de hipóteses em biologia e até US$ 100 milhões em bolsas",
+  "resumo": "Agentes Claude analisaram dados genômicos públicos e geraram dezenas de milhares de candidatas a descoberta. A Anthropic publica as mais promissoras e financia laboratórios para testá-las.",
+  "link": "https://www.anthropic.com/conjectures",
+  "texto": "A Anthropic lançou o Claude Conjectures, um catálogo aberto de hipóteses em biologia encontradas por agentes Claude. Segundo a empresa, os agentes analisaram dados genômicos públicos nos últimos dois meses e geraram dezenas de milhares de candidatas a descoberta. Uma lista curada com várias centenas está no catálogo.\n\nChamadas de conjectures, elas são afirmações apoiadas por boas evidências, mas ainda não confirmadas por experimento. A própria Anthropic avisa que algumas se mostrarão falsas e outras podem já ser conhecidas. Entre os métodos citados estão o \"genome gazing\", em que o Claude lê até 64 mil letras de DNA bruto, e a ferramenta de código aberto VIA-align, para comparar formas de proteínas. Para quatro conjectures já há evidência preliminar de laboratório, incluindo uma possível família de enzimas guiadas por RNA que cortam DNA, chamada FRIDGE, descrita em um preprint no bioRxiv.\n\nO programa de bolsas oferece até US$ 100 milhões no total. Cada projeto recebe US$ 120 mil em dinheiro, com até US$ 20 mil para custos indiretos, mais US$ 100 mil em créditos do Claude. Há uma bolsa por conjectura, e a análise das inscrições começa na primeira semana de janeiro. Podem participar instituições acadêmicas ou sem fins lucrativos com acesso ao Claude por plano Team ou Enterprise.\n\nOs resultados pertencem aos laboratórios, e a Anthropic pede publicação em seis meses, inclusive de resultados negativos. Para devs, o interesse está no método: agentes varrendo grandes bases públicas e entregando hipóteses verificáveis, com a validação ficando com a ciência experimental."
  }
 ]
