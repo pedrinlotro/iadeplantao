@@ -45,6 +45,7 @@ filtros = "".join(
     for c in ["Tudo"] + [c for c in ("Modelos", "Ferramentas", "Pesquisa", "Mercado")
                          if any(i["categoria"] == c for i in itens_pagina)])
 atualizado = data_br(itens_pagina[0]["data"]) if itens_pagina else "-"
+construido = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).strftime("%d/%m/%Y")
 modelo = (RAIZ / "template.html").read_text(encoding="utf-8")
 estilo = re.search(r"<style>.*?</style>", modelo, re.S).group(0)
 
@@ -91,7 +92,7 @@ for arq in sorted((RAIZ / "tutoriais").glob("*.md"), reverse=True):
         f'<h2><a href="tutoriais/{e(nome)}.html">{e(info["titulo"])}</a></h2>'
         f'<p>{e(info["resumo"])}</p><span class="fonte">Ler tutorial →</span></article>')
 
-pagina = (modelo.replace("{{filtros}}", filtros).replace("{{atualizado}}", atualizado)
+pagina = (modelo.replace("{{filtros}}", filtros).replace("{{atualizado}}", atualizado).replace("{{construido}}", construido)
           .replace("{{tutoriais}}", "\n".join(tutoriais[:6])).replace("{{cards}}", cards))
 (RAIZ / "docs/index.html").write_text(pagina, encoding="utf-8")
 BASE = "https://pedrinlotro.github.io/iadeplantao/"
