@@ -4,5 +4,5 @@
 - [x] Texto de compartilhamento (Open Graph, sem imagem)
 - [ ] Imagem de compartilhamento (precisa de PNG gerado)
 - [ ] Arquivo por mês (hoje a página mostra os 100 itens mais recentes)
-- [ ] Alternar tema claro e escuro
+- [x] Alternar tema claro e escuro
 - [ ] Destaques da semana

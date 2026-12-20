@@ -1,6 +1,11 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atenção: mudança incompatível no provider Terraform da Claude · IA de Plantão</title><meta name="description" content="Alguns argumentos e atributos passaram a ser objetos. Revise o código antes de atualizar: comparar um deles com texto não gera erro e pode fazer o Terraform alterar ou destruir recursos."><meta property="og:type" content="article"><meta property="og:site_name" content="IA de Plantão"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Atenção: mudança incompatível no provider Terraform da Claude"><meta property="og:description" content="Alguns argumentos e atributos passaram a ser objetos. Revise o código antes de atualizar: comparar um deles com texto não gera erro e pode fazer o Terraform alterar ou destruir recursos."><meta property="og:url" content="https://pedrinlotro.github.io/iadeplantao/noticias/2026-12-15-atencao-mudanca-incompativel-no-provider-terraform-da-claude.html"><meta name="twitter:card" content="summary"><style>
 :root{color-scheme:light dark;--fundo:#f7f8fa;--sup:#fff;--texto:#101828;--suave:#5d6675;--linha:#e4e7ec;--marca:#0f7a58}
-@media (prefers-color-scheme:dark){:root{--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}}
+:root[data-tema=escuro]{color-scheme:dark;--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}
+:root[data-tema=claro]{color-scheme:light}
+.tema{background:none;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
+.tema:hover,.tema:focus-visible{color:var(--texto);border-color:var(--suave)}
+.dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
 .caixa{max-width:1040px;margin:auto;padding:0 20px}
