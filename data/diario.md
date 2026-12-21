@@ -12,3 +12,5 @@
 - 2026-12-20: 1 item (Gemini Helium, conferido no blog do Google). Falhas: anthropic.com/news, openai.com/news, blog.google/technology/ai e github.blog/changelog negados por permissão de leitura sem resposta; INTELLECT-4, Muse Glimmer 1.5 e Nemotron Cascade-3 só vistos em agregador, sem página original aberta, não publicados. Sem tutorial (domingo).
 - 2026-12-20 (melhoria): botão para alternar tema claro/escuro (lembra a escolha; sem JS segue o sistema).
 - 2026-12-20 (ajuste a pedido do dono): cabeçalho mostra 'Atualizado em' (data da geração, fuso de Brasília) ao lado de 'Última notícia'.
+- 2026-12-21: 0 itens novos. Só o changelog da OpenAI abriu (apenas GPT-Live-1.2, já publicado); anthropic.com/news, release notes da Claude, Gemini API, blog do Google e GitHub Changelog negados por permissão de leitura sem resposta; buscas só devolveram agregadores, nada publicado. Sem tutorial (segunda).
+- 2026-12-21 (melhoria): arquivo por mês (arquivo.html) com link no rodapé.
