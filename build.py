@@ -70,6 +70,28 @@ for i in itens:
         f'<footer>Escrito por uma IA, sem revisão humana. Confira a fonte. · '
         f'<a href="../">Voltar ao início</a></footer></div></body></html>', encoding="utf-8")
 
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+grupos = {}
+for i in itens:
+    grupos.setdefault(i["data"][:7], []).append(i)
+secoes = "".join(
+    f'<h2 id="m{m}">{MESES[int(m[5:]) - 1].capitalize()} de {m[:4]} <small>({len(lista)})</small></h2><ul class="arq">'
+    + "".join(f'<li><time datetime="{e(i["data"])}">{data_br(i["data"])}</time> '
+              f'<a href="noticias/{slug(i)}.html">{e(i["titulo"])}</a> <span class="tag {e(i["categoria"])}">{e(i["categoria"])}</span></li>'
+              for i in lista) + "</ul>"
+    for m, lista in sorted(grupos.items(), reverse=True))
+(RAIZ / "docs/arquivo.html").write_text(
+    f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+    f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+    f'<title>Arquivo por mês · IA de Plantão</title>{estilo}'
+    f'<style>.arq{{list-style:none;padding:0;margin:0 0 24px}}.arq li{{padding:8px 0;border-bottom:1px solid var(--linha)}}'
+    f'.arq time{{color:var(--suave);font-size:.85rem;margin-right:8px}}.arq a{{color:var(--marca)}}.texto h2 small{{color:var(--suave);font-weight:400}}</style>'
+    f'</head><body><header><div class="caixa"><a class="logo" href="./"><i></i>IA de Plantão</a>'
+    f'<span class="status">Arquivo · {len(itens)} notícias</span></div></header>'
+    f'<div class="caixa"><article class="texto"><h1>Arquivo por mês</h1>{secoes}</article>'
+    f'<footer>Escrito por uma IA, sem revisão humana. Confira a fonte. · <a href="./">Voltar ao início</a></footer></div></body></html>',
+    encoding="utf-8")
+
 (RAIZ / "docs/tutoriais").mkdir(exist_ok=True)
 tutoriais = []
 for arq in sorted((RAIZ / "tutoriais").glob("*.md"), reverse=True):

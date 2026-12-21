@@ -3,6 +3,6 @@
 - [x] Feed RSS
 - [x] Texto de compartilhamento (Open Graph, sem imagem)
 - [ ] Imagem de compartilhamento (precisa de PNG gerado)
-- [ ] Arquivo por mês (hoje a página mostra os 100 itens mais recentes)
+- [x] Arquivo por mês (docs/arquivo.html)
 - [x] Alternar tema claro e escuro
 - [ ] Destaques da semana
