@@ -5,4 +5,4 @@
 - [x] Ferramentas (tool use) do zero
 - [ ] Servidor MCP próprio
 - [ ] Desenvolvimento guiado por especificação com agentes
-- [ ] Como avaliar (evals) um agente
+- [x] Como avaliar (evals) um agente

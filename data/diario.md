@@ -14,3 +14,4 @@
 - 2026-12-20 (ajuste a pedido do dono): cabeçalho mostra 'Atualizado em' (data da geração, fuso de Brasília) ao lado de 'Última notícia'.
 - 2026-12-21: 0 itens novos. Só o changelog da OpenAI abriu (apenas GPT-Live-1.2, já publicado); anthropic.com/news, release notes da Claude, Gemini API, blog do Google e GitHub Changelog negados por permissão de leitura sem resposta; buscas só devolveram agregadores, nada publicado. Sem tutorial (segunda).
 - 2026-12-21 (melhoria): arquivo por mês (arquivo.html) com link no rodapé.
+- 2026-12-22: 1 item (Gemini Live Duplex 1, via 9to5Google, marcado como imprensa). Falhas: changelog da OpenAI só em resumo parcial (gpt-6.2-cyber, webhooks, Agents API beta e fim do fine-tuning self-serve não publicados por falta de leitura completa); busca da Anthropic só devolveu agregadores e páginas antigas. Tutorial: evals de agentes, testado com agente simulado.

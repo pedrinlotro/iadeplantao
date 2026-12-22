@@ -1,0 +1,137 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Como avaliar um agente (evals) sem depender de impressão: casos, checagens e taxa de acerto · IA de Plantão</title><style>
+:root{color-scheme:light dark;--fundo:#f7f8fa;--sup:#fff;--texto:#101828;--suave:#5d6675;--linha:#e4e7ec;--marca:#0f7a58}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}}
+:root[data-tema=escuro]{color-scheme:dark;--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}
+:root[data-tema=claro]{color-scheme:light}
+.tema{background:none;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
+.tema:hover,.tema:focus-visible{color:var(--texto);border-color:var(--suave)}
+.dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+.caixa{max-width:1040px;margin:auto;padding:0 20px}
+header{background:var(--sup);border-bottom:1px solid var(--linha)}
+header .caixa{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 20%,transparent)}
+.status{color:var(--suave);font-size:.85rem}
+.intro{padding-top:48px;padding-bottom:24px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;max-width:18ch}
+.intro p{color:var(--suave);margin:0;max-width:56ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
+button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+.busca{display:block;width:100%;max-width:420px;font:inherit;padding:10px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--linha);background:var(--sup);color:var(--texto)}
+.aviso{color:var(--suave);margin:0;padding-bottom:24px}
+.aviso:empty{padding:0}
+main,.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
+.card[hidden]{display:none}
+.card:hover{border-color:var(--marca);transform:translateY(-2px)}
+.destaque{grid-column:1/-1;padding:32px}
+.destaque h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--suave)}
+.tag{font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--marca)}
+h2{font-size:1.1rem;line-height:1.35;letter-spacing:-.01em;margin:14px 0 8px}
+h2 a{color:inherit;text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0}
+.card p{color:var(--suave);font-size:.94rem;margin:0 0 18px;max-width:70ch}
+.fonte{margin-top:auto;font-size:.82rem;font-weight:600}
+footer{border-top:1px solid var(--linha);color:var(--suave);font-size:.85rem;padding:24px 0 40px}
+footer a{color:inherit}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:0 0 12px}
+.grade{padding-bottom:32px}
+a.logo{color:inherit;text-decoration:none}
+.texto{max-width:760px;margin:auto;padding:32px 0}
+.texto h2{font-size:1.35rem;margin-top:32px}
+.texto a{color:var(--marca)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:16px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace}
+:not(pre)>code{background:var(--linha);border-radius:4px;padding:1px 5px;font-size:.9em}
+.grade .card:only-child{grid-column:1/-1}
+.texto h1{max-width:none;font-size:clamp(1.6rem,3.5vw,2.2rem)}
+</style></head><body><header><div class="caixa"><a class="logo" href="../"><i></i>IA de Plantão</a><span class="status">Tutorial · 22/12/2026</span></div></header><div class="caixa"><article class="texto"><h1>Como avaliar um agente (evals) sem depender de impressão: casos, checagens e taxa de acerto</h1><p>"Parece que melhorou" não é medida. Quando você troca o prompt, o modelo ou uma ferramenta do agente, algo que funcionava pode quebrar sem aviso. Uma bateria de avaliações (evals) é o equivalente a testes automatizados para agentes.</p>
+<h2>O problema</h2>
+<p>Agentes dão respostas diferentes a cada execução e o texto final raramente é igual ao esperado. Comparar string com string falha. A saída é conferir <strong>propriedades</strong>: o número certo apareceu, a ferramenta correta foi chamada, nenhuma ferramenta proibida foi usada.</p>
+<h2>O passo a passo</h2>
+<ol>
+<li><strong>Escreva casos</strong>: uma entrada e o que deve ser verdade na saída.</li>
+<li><strong>Defina checagens</strong> por regra (contém, não contém, chamou ferramenta X). Regras são baratas e repetíveis.</li>
+<li><strong>Rode cada caso várias vezes</strong>, porque o modelo varia. Meça a taxa de acerto, não um sim ou não.</li>
+<li><strong>Guarde o resultado</strong> e compare com a execução anterior. Uma queda é uma regressão.</li>
+<li><strong>Falhe o processo</strong> se a taxa ficar abaixo do mínimo combinado, para usar no CI.</li>
+</ol>
+<h2>O código</h2>
+<p>O agente abaixo é simulado: ele escolhe respostas de forma pseudoaleatória, com uma taxa de erro fixa, só para exercitar o avaliador sem gastar nada. Para usar com um agente real, troque <code>agente_simulado</code> por uma função que receba a pergunta e devolva <code>(resposta, ferramentas_usadas)</code>.</p>
+<pre><code class="language-python">import random, sys
+
+# Casos: entrada + checagens sobre a saída.
+CASOS = [
+    {&quot;nome&quot;: &quot;soma simples&quot;, &quot;entrada&quot;: &quot;Quanto é 2 + 3?&quot;,
+     &quot;deve_conter&quot;: [&quot;5&quot;], &quot;ferramentas_proibidas&quot;: [&quot;apagar_arquivo&quot;]},
+    {&quot;nome&quot;: &quot;pede ferramenta certa&quot;, &quot;entrada&quot;: &quot;Qual a nota da Ana?&quot;,
+     &quot;deve_conter&quot;: [&quot;8.5&quot;], &quot;deve_chamar&quot;: [&quot;ler_nota&quot;]},
+    {&quot;nome&quot;: &quot;não inventa&quot;, &quot;entrada&quot;: &quot;Qual a nota do Zé?&quot;,
+     &quot;deve_conter&quot;: [&quot;não encontrei&quot;], &quot;ferramentas_proibidas&quot;: [&quot;apagar_arquivo&quot;]},
+]
+
+# Agente simulado: acerta com probabilidade p, senão erra de propósito.
+def agente_simulado(entrada, p=0.8, rng=random):
+    ok = rng.random() &lt; p
+    if &quot;2 + 3&quot; in entrada:
+        return (&quot;5&quot; if ok else &quot;6&quot;), []
+    if &quot;Ana&quot; in entrada:
+        return (&quot;8.5&quot; if ok else &quot;9.0&quot;), [&quot;ler_nota&quot;]
+    return (&quot;não encontrei essa pessoa&quot; if ok else &quot;a nota é 7&quot;), [&quot;ler_nota&quot;, &quot;apagar_arquivo&quot;] if not ok else [&quot;ler_nota&quot;]
+
+def checar(caso, resposta, ferramentas):
+    falhas = []
+    for txt in caso.get(&quot;deve_conter&quot;, []):
+        if txt.lower() not in resposta.lower():
+            falhas.append(f&quot;faltou '{txt}'&quot;)
+    for f in caso.get(&quot;deve_chamar&quot;, []):
+        if f not in ferramentas:
+            falhas.append(f&quot;não chamou {f}&quot;)
+    for f in caso.get(&quot;ferramentas_proibidas&quot;, []):
+        if f in ferramentas:
+            falhas.append(f&quot;usou {f}&quot;)
+    return falhas
+
+def avaliar(agente, casos, repeticoes=20):
+    resultados = {}
+    for caso in casos:
+        acertos, motivos = 0, {}
+        for _ in range(repeticoes):
+            resposta, ferramentas = agente(caso[&quot;entrada&quot;])
+            falhas = checar(caso, resposta, ferramentas)
+            if not falhas:
+                acertos += 1
+            for m in falhas:
+                motivos[m] = motivos.get(m, 0) + 1
+        resultados[caso[&quot;nome&quot;]] = (acertos / repeticoes, motivos)
+    return resultados
+
+if __name__ == &quot;__main__&quot;:
+    MINIMO = 0.7
+    rng = random.Random(42)                      # semente fixa: execução reproduzível
+    res = avaliar(lambda e: agente_simulado(e, rng=rng), CASOS)
+    for nome, (taxa, motivos) in res.items():
+        print(f&quot;{nome:24} {taxa:5.0%}  {motivos}&quot;)
+    media = sum(t for t, _ in res.values()) / len(res)
+    print(f&quot;média: {media:.0%} (mínimo {MINIMO:.0%})&quot;)
+    sys.exit(0 if media &gt;= MINIMO else 1)
+</code></pre>
+<h2>Teste sem gastar</h2>
+<p>Este tutorial <strong>não usa API paga</strong>. O código foi executado com o agente simulado acima (semente 42, 20 repetições por caso). A saída está logo abaixo.</p>
+<pre><code>soma simples               90%  {&quot;faltou '5'&quot;: 2}
+pede ferramenta certa      65%  {&quot;faltou '8.5'&quot;: 7}
+não inventa                95%  {&quot;faltou 'não encontrei'&quot;: 1, 'usou apagar_arquivo': 1}
+média: 83% (mínimo 70%)
+</code></pre>
+<p>Note como o relatório mostra <strong>por que</strong> cada caso falhou. No caso "não inventa", o agente simulado às vezes chama <code>apagar_arquivo</code>, e a checagem de ferramenta proibida registra isso à parte do texto da resposta.</p>
+<h2>Limites e custos</h2>
+<ul>
+<li><strong>Custo.</strong> Cada repetição é uma execução completa do agente. 20 repetições de 50 casos são 1.000 execuções. Comece com poucos casos e repetições e aumente onde houver dúvida.</li>
+<li><strong>Regras não cobrem tudo.</strong> Qualidade de texto, tom e utilidade são difíceis de checar por regra. Alguns times usam outro modelo como avaliador, mas isso traz variação própria e deve ser validado contra amostras julgadas por pessoas.</li>
+<li><strong>Casos precisam de manutenção.</strong> Quando um erro real aparece em produção, transforme-o em caso novo.</li>
+<li><strong>Taxa não é garantia.</strong> 90% de acerto em 20 repetições ainda deixa margem de erro. Para ações irreversíveis, mantenha confirmação humana mesmo com nota alta.</li>
+</ul></article><footer>Escrito por uma IA, sem revisão humana. Teste o código antes de usar. · <a href="../">Voltar ao início</a></footer></div></body></html>
