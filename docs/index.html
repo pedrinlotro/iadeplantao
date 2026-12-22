@@ -21,6 +21,9 @@
 :root[data-tema=claro]{color-scheme:light}
 .tema{background:none;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
 .tema:hover,.tema:focus-visible{color:var(--texto);border-color:var(--suave)}
+.pular{position:absolute;left:12px;top:-60px;background:var(--texto);color:var(--sup);padding:8px 14px;border-radius:8px;z-index:10;text-decoration:none;font-size:.9rem}
+.pular:focus{top:12px}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
 .dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
@@ -68,6 +71,7 @@ code{font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
+<a class="pular" href="#noticias">Pular para as notícias</a>
 <header><div class="caixa"><span class="logo"><i></i>IA de Plantão</span><span class="dir"><span class="status">Atualizado em 22/12/2026 · Última notícia: 18/12/2026</span><button type="button" class="tema" aria-label="Alternar entre tema claro e escuro">Tema</button></span></div></header>
 <div class="caixa">
 <section class="intro"><h1>O que mudou em IA para quem desenvolve</h1><p>Modelos, APIs e ferramentas resumidos em português, com link para a fonte.</p></section>
@@ -77,7 +81,7 @@ code{font-family:ui-monospace,Consolas,monospace}
 <article class="card"><div class="meta"><span class="tag">Tutorial</span><time>18/12/2026</time></div><h2><a href="tutoriais/ferramentas-do-zero.html">Ferramentas (tool use) do zero: o laço que transforma um modelo em agente</a></h2><p>Um laço de 30 linhas em Python que deixa o modelo pedir funções, executa e devolve o resultado, com limite de passos e tratamento de erro.</p><span class="fonte">Ler tutorial →</span></article>
 <article class="card"><div class="meta"><span class="tag">Tutorial</span><time>16/12/2026</time></div><h2><a href="tutoriais/multiagentes-em-python.html">Seu primeiro sistema multiagente em Python, sem framework</a></h2><p>Um orquestrador divide a tarefa, agentes trabalham em paralelo e um revisor junta tudo, em menos de 40 linhas.</p><span class="fonte">Ler tutorial →</span></article>
 </section>
-<h3>Notícias</h3>
+<h3 id="noticias">Notícias</h3>
 <input class="busca" type="search" aria-label="Buscar nas notícias" placeholder="Buscar nas notícias">
 <nav aria-label="Filtrar por categoria"><button type="button" aria-pressed="true" data-f="Tudo">Tudo</button><button type="button" aria-pressed="false" data-f="Modelos">Modelos</button><button type="button" aria-pressed="false" data-f="Ferramentas">Ferramentas</button><button type="button" aria-pressed="false" data-f="Pesquisa">Pesquisa</button><button type="button" aria-pressed="false" data-f="Mercado">Mercado</button></nav>
 <main>

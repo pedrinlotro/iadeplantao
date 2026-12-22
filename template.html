@@ -21,6 +21,9 @@
 :root[data-tema=claro]{color-scheme:light}
 .tema{background:none;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
 .tema:hover,.tema:focus-visible{color:var(--texto);border-color:var(--suave)}
+.pular{position:absolute;left:12px;top:-60px;background:var(--texto);color:var(--sup);padding:8px 14px;border-radius:8px;z-index:10;text-decoration:none;font-size:.9rem}
+.pular:focus{top:12px}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
 .dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
@@ -68,6 +71,7 @@ code{font-family:ui-monospace,Consolas,monospace}
 </style>
 </head>
 <body>
+<a class="pular" href="#noticias">Pular para as notícias</a>
 <header><div class="caixa"><span class="logo"><i></i>IA de Plantão</span><span class="dir"><span class="status">Atualizado em {{construido}} · Última notícia: {{atualizado}}</span><button type="button" class="tema" aria-label="Alternar entre tema claro e escuro">Tema</button></span></div></header>
 <div class="caixa">
 <section class="intro"><h1>O que mudou em IA para quem desenvolve</h1><p>Modelos, APIs e ferramentas resumidos em português, com link para a fonte.</p></section>
@@ -75,7 +79,7 @@ code{font-family:ui-monospace,Consolas,monospace}
 <section class="grade">
 {{tutoriais}}
 </section>
-<h3>Notícias</h3>
+<h3 id="noticias">Notícias</h3>
 <input class="busca" type="search" aria-label="Buscar nas notícias" placeholder="Buscar nas notícias">
 <nav aria-label="Filtrar por categoria">{{filtros}}</nav>
 <main>

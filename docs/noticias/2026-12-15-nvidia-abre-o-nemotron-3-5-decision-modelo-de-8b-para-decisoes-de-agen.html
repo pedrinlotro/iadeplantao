@@ -5,6 +5,9 @@
 :root[data-tema=claro]{color-scheme:light}
 .tema{background:none;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
 .tema:hover,.tema:focus-visible{color:var(--texto);border-color:var(--suave)}
+.pular{position:absolute;left:12px;top:-60px;background:var(--texto);color:var(--sup);padding:8px 14px;border-radius:8px;z-index:10;text-decoration:none;font-size:.9rem}
+.pular:focus{top:12px}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
 .dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
