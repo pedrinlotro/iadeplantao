@@ -5,5 +5,5 @@
 - [ ] Imagem de compartilhamento (precisa de PNG gerado)
 - [x] Arquivo por mês (docs/arquivo.html)
 - [x] Alternar tema claro e escuro
-- [ ] Destaques da semana
+- [x] Resumo da semana (contagem por categoria na página inicial)
 - [x] Link para pular ao conteúdo e foco visível (acessibilidade)

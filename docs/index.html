@@ -36,6 +36,7 @@ header .caixa{display:flex;justify-content:space-between;align-items:center;flex
 .intro{padding-top:48px;padding-bottom:24px}
 h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;max-width:18ch}
 .intro p{color:var(--suave);margin:0;max-width:56ch}
+.intro .semana{margin-top:12px;font-size:.88rem}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
 button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
@@ -74,7 +75,7 @@ code{font-family:ui-monospace,Consolas,monospace}
 <a class="pular" href="#noticias">Pular para as notícias</a>
 <header><div class="caixa"><span class="logo"><i></i>IA de Plantão</span><span class="dir"><span class="status">Atualizado em 23/12/2026 · Última notícia: 21/12/2026</span><button type="button" class="tema" aria-label="Alternar entre tema claro e escuro">Tema</button></span></div></header>
 <div class="caixa">
-<section class="intro"><h1>O que mudou em IA para quem desenvolve</h1><p>Modelos, APIs e ferramentas resumidos em português, com link para a fonte.</p></section>
+<section class="intro"><h1>O que mudou em IA para quem desenvolve</h1><p>Modelos, APIs e ferramentas resumidos em português, com link para a fonte.</p><p class="semana">Nos 7 dias até 21/12/2026: 18 notícias (8 modelos, 7 ferramentas, 3 pesquisa).</p></section>
 <h3>Tutoriais</h3>
 <section class="grade">
 <article class="card"><div class="meta"><span class="tag">Tutorial</span><time>22/12/2026</time></div><h2><a href="tutoriais/avaliar-agente-com-evals.html">Como avaliar um agente (evals) sem depender de impressão: casos, checagens e taxa de acerto</a></h2><p>Um avaliador de 40 linhas em Python que roda o agente sobre casos de teste, confere o resultado por regras e mostra a taxa de acerto, para você notar regressões ao mudar prompt ou modelo.</p><span class="fonte">Ler tutorial →</span></article>
