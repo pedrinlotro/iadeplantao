@@ -227,5 +227,23 @@
   "resumo": "O Duplex 1 é descrito como full-duplex: continua olhando a câmera ou a tela enquanto conversa. Junto vem o Gemini Live 1, voltado a agentes de voz em produção.",
   "link": "https://9to5google.com/2026/12/16/gemini-live-duplex-1/",
   "texto": "O Google apresentou em 16 de dezembro dois modelos de áudio: o Gemini Live Duplex 1 e o Gemini Live 1. Segundo o 9to5Google, o lançamento veio 14 dias depois do modelo de áudio anterior da empresa.\n\nO Duplex 1 é descrito como o primeiro modelo full-duplex capaz de ver, ouvir e falar ao mesmo tempo. Na prática, ele continua acompanhando a câmera ou a tela do usuário enquanto responde, em vez de alternar entre ouvir e falar.\n\nJá o Gemini Live 1 é apresentado como um modelo feito para agentes de voz rodando em produção, em escala global. Ele substitui o Gemini 4 Live, anunciado em 2 de dezembro.\n\nNo ranking de fala para fala da Artificial Analysis, o Duplex 1 aparece em primeiro lugar e o Live 1 em terceiro, de acordo com a reportagem. A matéria não traz preço, disponibilidade por produto nem limitações, então confira a documentação do Google antes de planejar qualquer uso."
+ },
+ {
+  "data": "2026-12-21",
+  "categoria": "Modelos",
+  "fonte": "Anthropic",
+  "titulo": "Anthropic lança Claude Opus 5.6 e Sonnet 5.6, com mais foco em código e agentes",
+  "resumo": "Os dois modelos mantêm o preço dos antecessores, e o Sonnet 5.6 passa a ser o padrão no plano gratuito do claude.ai. A empresa divulga ganhos em programação agêntica e novas salvaguardas.",
+  "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "texto": "A Anthropic apresentou o Claude Opus 5.6 e o Claude Sonnet 5.6. Segundo a empresa, os preços por token são os mesmos do Opus 5.5 e do Sonnet 5.5, e o Sonnet 5.6 vira o modelo padrão no plano gratuito do claude.ai. A imprensa (9to5Mac) registra US$ 4 de entrada e US$ 20 de saída por milhão de tokens no Opus e US$ 2 e US$ 10 no Sonnet.\n\nNa tabela de testes divulgada pela própria Anthropic, o Opus 5.6 marca 57,6% no FrontierCode 2.0 e 73,0% no Terminal-Bench 4.1; o Sonnet 5.6 marca 52,1% e 67,9%. Na mesma tabela, o GPT-6.3 Astra aparece com 44,1% e 67,3%. São números da fabricante, medidos nas condições que ela escolheu.\n\nA empresa também descreve tarefas longas em computador virtual: numa tarefa de 10 minutos, o Opus 5.6 teve sucesso em 3 de 5 tentativas, enquanto o Opus 5.5 não terminou. Em testes internos, o Sonnet 5.6 corrigiu 34% mais bugs de design que o Sonnet 5.5. Há ainda um novo tipo de artefato, o Claude 3D Builds.\n\nHá limitações: a Anthropic diz que as salvaguardas são conservadoras e podem bloquear trabalho legítimo. Pedidos de biologia, criptografia e pesquisa sobre pré-treinamento de LLMs são redirecionados a modelos anteriores. Segundo a 9to5Mac, o Sonnet 5.6 custa cerca de 10% mais no Claude Code com a configuração padrão. Para quem desenvolve, vale reavaliar custo e qualidade nos seus próprios testes antes de migrar."
+ },
+ {
+  "data": "2026-12-21",
+  "categoria": "Pesquisa",
+  "fonte": "Anthropic",
+  "titulo": "Anthropic testa um \"limite de velocidade\" para IA que ajuda a desenvolver IA",
+  "resumo": "Um modelo interno novo ficou 14 dias sem uso na pesquisa de capacidades. A empresa diz que isso reduziu bastante a participação dele nesse trabalho.",
+  "link": "https://www.anthropic.com/news/piloting-a-speed-limit",
+  "texto": "A Anthropic descreveu um piloto de política interna que chama de limite de velocidade para a auto-melhoria da IA. A ideia é impor um período de espera antes que um modelo novo seja usado na pesquisa que melhora as próprias capacidades dos modelos.\n\nNo piloto, o modelo interno chamado Model 8 passou por 14 dias de espera antes de entrar na pesquisa de capacidades. Segundo a empresa, a participação dele no uso nessa área ficou em cerca de 0,3%, contra cerca de 12% do modelo anterior nos primeiros 14 dias.\n\nSão números divulgados pela Anthropic, de um único piloto interno. Para quem desenvolve, o texto interessa como exemplo de governança de laboratório: o controle atua sobre quando a IA pode acelerar o desenvolvimento de IA, e não sobre o produto que chega à API."
  }
 ]

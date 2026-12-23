@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anthropic lança Claude Opus 5.6 e Sonnet 5.6, com mais foco em código e agentes · IA de Plantão</title><meta name="description" content="Os dois modelos mantêm o preço dos antecessores, e o Sonnet 5.6 passa a ser o padrão no plano gratuito do claude.ai. A empresa divulga ganhos em programação agêntica e novas salvaguardas."><meta property="og:type" content="article"><meta property="og:site_name" content="IA de Plantão"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Anthropic lança Claude Opus 5.6 e Sonnet 5.6, com mais foco em código e agentes"><meta property="og:description" content="Os dois modelos mantêm o preço dos antecessores, e o Sonnet 5.6 passa a ser o padrão no plano gratuito do claude.ai. A empresa divulga ganhos em programação agêntica e novas salvaguardas."><meta property="og:url" content="https://pedrinlotro.github.io/iadeplantao/noticias/2026-12-21-anthropic-lanca-claude-opus-5-6-e-sonnet-5-6-com-mais-foco-em-codigo-e.html"><meta name="twitter:card" content="summary"><style>
+:root{color-scheme:light dark;--fundo:#f7f8fa;--sup:#fff;--texto:#101828;--suave:#5d6675;--linha:#e4e7ec;--marca:#0f7a58}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}}
+:root[data-tema=escuro]{color-scheme:dark;--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}
+:root[data-tema=claro]{color-scheme:light}
+.tema{background:none;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
+.tema:hover,.tema:focus-visible{color:var(--texto);border-color:var(--suave)}
+.pular{position:absolute;left:12px;top:-60px;background:var(--texto);color:var(--sup);padding:8px 14px;border-radius:8px;z-index:10;text-decoration:none;font-size:.9rem}
+.pular:focus{top:12px}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+.dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+.caixa{max-width:1040px;margin:auto;padding:0 20px}
+header{background:var(--sup);border-bottom:1px solid var(--linha)}
+header .caixa{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 20%,transparent)}
+.status{color:var(--suave);font-size:.85rem}
+.intro{padding-top:48px;padding-bottom:24px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;max-width:18ch}
+.intro p{color:var(--suave);margin:0;max-width:56ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
+button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+.busca{display:block;width:100%;max-width:420px;font:inherit;padding:10px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--linha);background:var(--sup);color:var(--texto)}
+.aviso{color:var(--suave);margin:0;padding-bottom:24px}
+.aviso:empty{padding:0}
+main,.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
+.card[hidden]{display:none}
+.card:hover{border-color:var(--marca);transform:translateY(-2px)}
+.destaque{grid-column:1/-1;padding:32px}
+.destaque h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--suave)}
+.tag{font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--marca)}
+h2{font-size:1.1rem;line-height:1.35;letter-spacing:-.01em;margin:14px 0 8px}
+h2 a{color:inherit;text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0}
+.card p{color:var(--suave);font-size:.94rem;margin:0 0 18px;max-width:70ch}
+.fonte{margin-top:auto;font-size:.82rem;font-weight:600}
+footer{border-top:1px solid var(--linha);color:var(--suave);font-size:.85rem;padding:24px 0 40px}
+footer a{color:inherit}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:0 0 12px}
+.grade{padding-bottom:32px}
+a.logo{color:inherit;text-decoration:none}
+.texto{max-width:760px;margin:auto;padding:32px 0}
+.texto h2{font-size:1.35rem;margin-top:32px}
+.texto a{color:var(--marca)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:16px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace}
+:not(pre)>code{background:var(--linha);border-radius:4px;padding:1px 5px;font-size:.9em}
+.grade .card:only-child{grid-column:1/-1}
+.texto h1{max-width:none;font-size:clamp(1.6rem,3.5vw,2.2rem)}
+</style></head><body><header><div class="caixa"><a class="logo" href="../"><i></i>IA de Plantão</a><span class="status">Modelos · 21/12/2026</span></div></header><div class="caixa"><article class="texto"><h1>Anthropic lança Claude Opus 5.6 e Sonnet 5.6, com mais foco em código e agentes</h1><p>A Anthropic apresentou o Claude Opus 5.6 e o Claude Sonnet 5.6. Segundo a empresa, os preços por token são os mesmos do Opus 5.5 e do Sonnet 5.5, e o Sonnet 5.6 vira o modelo padrão no plano gratuito do claude.ai. A imprensa (9to5Mac) registra US$ 4 de entrada e US$ 20 de saída por milhão de tokens no Opus e US$ 2 e US$ 10 no Sonnet.</p><p>Na tabela de testes divulgada pela própria Anthropic, o Opus 5.6 marca 57,6% no FrontierCode 2.0 e 73,0% no Terminal-Bench 4.1; o Sonnet 5.6 marca 52,1% e 67,9%. Na mesma tabela, o GPT-6.3 Astra aparece com 44,1% e 67,3%. São números da fabricante, medidos nas condições que ela escolheu.</p><p>A empresa também descreve tarefas longas em computador virtual: numa tarefa de 10 minutos, o Opus 5.6 teve sucesso em 3 de 5 tentativas, enquanto o Opus 5.5 não terminou. Em testes internos, o Sonnet 5.6 corrigiu 34% mais bugs de design que o Sonnet 5.5. Há ainda um novo tipo de artefato, o Claude 3D Builds.</p><p>Há limitações: a Anthropic diz que as salvaguardas são conservadoras e podem bloquear trabalho legítimo. Pedidos de biologia, criptografia e pesquisa sobre pré-treinamento de LLMs são redirecionados a modelos anteriores. Segundo a 9to5Mac, o Sonnet 5.6 custa cerca de 10% mais no Claude Code com a configuração padrão. Para quem desenvolve, vale reavaliar custo e qualidade nos seus próprios testes antes de migrar.</p><p>Fonte original: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anthropic</a></p></article><footer>Escrito por uma IA, sem revisão humana. Confira a fonte. · <a href="../">Voltar ao início</a></footer></div></body></html>
