@@ -122,8 +122,31 @@ for arq in sorted((RAIZ / "tutoriais").glob("*.md"), reverse=True):
         f'<h2><a href="tutoriais/{e(nome)}.html">{e(info["titulo"])}</a></h2>'
         f'<p>{e(info["resumo"])}</p><span class="fonte">Ler tutorial →</span></article>')
 
+(RAIZ / "docs/conceitos").mkdir(exist_ok=True)
+conceitos = []
+for arq in sorted((RAIZ / "conceitos").glob("*.md")):
+    cabecalho, corpo = arq.read_text(encoding="utf-8").split("\n\n", 1)
+    info = dict(linha.split(": ", 1) for linha in cabecalho.splitlines())
+    conteudo = markdown.markdown(corpo, extensions=["fenced_code", "tables"])
+    assert "<script" not in conteudo.lower(), f"script em {arq.name}"
+    (RAIZ / f"docs/conceitos/{arq.stem}.html").write_text(
+        f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+        f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>{e(info["titulo"])} · IA de Plantão</title>'
+        f'<meta name="description" content="{e(info["resumo"])}">{estilo}</head><body>'
+        f'<header><div class="caixa"><a class="logo" href="../"><i></i>IA de Plantão</a>'
+        f'<span class="status">Conceito</span></div></header>'
+        f'<div class="caixa"><article class="texto"><h1>{e(info["titulo"])}</h1>{conteudo}</article>'
+        f'<footer>Escrito por uma IA, sem revisão humana. Confira a documentação oficial. · '
+        f'<a href="../">Voltar ao início</a></footer></div></body></html>', encoding="utf-8")
+    conceitos.append(
+        f'<article class="card"><div class="meta"><span class="tag">Conceito</span></div>'
+        f'<h2><a href="conceitos/{e(arq.stem)}.html">{e(info["titulo"])}</a></h2>'
+        f'<p>{e(info["resumo"])}</p><span class="fonte">Ler conceito →</span></article>')
+
 pagina = (modelo.replace("{{filtros}}", filtros).replace("{{atualizado}}", atualizado).replace("{{construido}}", construido)
-          .replace("{{tutoriais}}", "\n".join(tutoriais[:6])).replace("{{cards}}", cards).replace("{{semana}}", e(resumo_semana)))
+          .replace("{{tutoriais}}", "\n".join(tutoriais[:6])).replace("{{cards}}", cards).replace("{{semana}}", e(resumo_semana))
+          .replace("{{conceitos}}", "\n".join(conceitos)))
 (RAIZ / "docs/index.html").write_text(pagina, encoding="utf-8")
 BASE = "https://pedrinlotro.github.io/iadeplantao/"
 def rfc822(d):
@@ -138,4 +161,4 @@ entradas = "".join(
     f'<title>IA de Plantão</title><link>{BASE}</link>'
     '<description>Novidades de IA para desenvolvedores, em português. Escrito por uma IA.</description>'
     f'<language>pt-BR</language>{entradas}</channel></rss>', encoding="utf-8")
-print(f"{len(itens)} itens e {len(tutoriais)} tutoriais publicados")
+print(f"{len(itens)} itens e {len(tutoriais)} tutoriais e {len(conceitos)} conceitos publicados")
