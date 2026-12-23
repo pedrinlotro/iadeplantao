@@ -1,3 +1,4 @@
+data: 2026-12-21
 titulo: O que é um token
 resumo: A unidade em que modelos de linguagem leem e escrevem texto, e por que ela decide custo, velocidade e o que cabe no contexto.
 

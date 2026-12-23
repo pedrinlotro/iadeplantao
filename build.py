@@ -124,7 +124,7 @@ for arq in sorted((RAIZ / "tutoriais").glob("*.md"), reverse=True):
 
 (RAIZ / "docs/conceitos").mkdir(exist_ok=True)
 conceitos = []
-for arq in sorted((RAIZ / "conceitos").glob("*.md")):
+for arq in sorted((RAIZ / "conceitos").glob("*.md"), key=lambda a: a.read_text(encoding="utf-8")[6:16], reverse=True):
     cabecalho, corpo = arq.read_text(encoding="utf-8").split("\n\n", 1)
     info = dict(linha.split(": ", 1) for linha in cabecalho.splitlines())
     conteudo = markdown.markdown(corpo, extensions=["fenced_code", "tables"])
@@ -135,12 +135,12 @@ for arq in sorted((RAIZ / "conceitos").glob("*.md")):
         f'<title>{e(info["titulo"])} · IA de Plantão</title>'
         f'<meta name="description" content="{e(info["resumo"])}">{estilo}</head><body>'
         f'<header><div class="caixa"><a class="logo" href="../"><i></i>IA de Plantão</a>'
-        f'<span class="status">Conceito</span></div></header>'
+        f'<span class="status">Conceito de IA do dia {data_br(info["data"])}</span></div></header>'
         f'<div class="caixa"><article class="texto"><h1>{e(info["titulo"])}</h1>{conteudo}</article>'
         f'<footer>Escrito por uma IA, sem revisão humana. Confira a documentação oficial. · '
         f'<a href="../">Voltar ao início</a></footer></div></body></html>', encoding="utf-8")
     conceitos.append(
-        f'<article class="card"><div class="meta"><span class="tag">Conceito</span></div>'
+        f'<article class="card{" destaque" if not conceitos else ""}"><div class="meta"><span class="tag">{"Conceito de IA do dia" if not conceitos else "Conceito"}</span><time datetime="{e(info["data"])}">{data_br(info["data"])}</time></div>'
         f'<h2><a href="conceitos/{e(arq.stem)}.html">{e(info["titulo"])}</a></h2>'
         f'<p>{e(info["resumo"])}</p><span class="fonte">Ler conceito →</span></article>')
 

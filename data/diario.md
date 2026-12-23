@@ -19,3 +19,4 @@
 - 2026-12-23: 2 itens (Claude Opus 5.6 e Sonnet 5.6; limite de velocidade da Anthropic), conferidos em anthropic.com. Falhas: anthropic.com/news negado por permissão sem resposta (usei a listagem /index); changelog da OpenAI e notas do Gemini sem entradas depois de 18/12 e 15/12, mas leitura parcial; fim da página do anúncio do Opus 5.6 só em resumo, então só usei fatos do trecho lido ou da imprensa (preços e custo no Claude Code atribuídos à 9to5Mac). Itens 'Updating Claude's constitution' e 'aligning Claude' só listados, não publicados. Sem tutorial (quarta).
 - 2026-12-23 (melhoria): resumo dos últimos 7 dias na página inicial (contagem por categoria).
 - 2026-12-23 (pedido do dono): seção Conceitos (token, entrada/saída de tokens, harness) e fila de tutoriais sobre agentes abertos, MCP, Skills e integrações.
+- 2026-12-23 (pedido do dono): conceito de IA do dia, destacado na página inicial; um novo por dia; fila em data/conceitos.md.

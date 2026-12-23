@@ -1,0 +1,19 @@
+# Fila de conceitos (um por dia, arquivo conceitos/*.md com "data: AAAA-MM-DD" na primeira linha)
+- [x] O que é um token (21/12)
+- [x] Entrada e saída de tokens (22/12)
+- [x] O que é um harness (23/12)
+- [ ] Janela de contexto
+- [ ] Cache de prompt
+- [ ] Alucinação
+- [ ] Tool use (chamada de ferramentas)
+- [ ] MCP (Model Context Protocol)
+- [ ] Skills de agentes
+- [ ] Agente x workflow
+- [ ] Embeddings e busca semântica
+- [ ] RAG
+- [ ] Temperatura e amostragem
+- [ ] Raciocínio estendido (thinking)
+- [ ] Fine-tuning x prompting
+- [ ] Evals
+- [ ] Prompt injection
+- [ ] Subagentes

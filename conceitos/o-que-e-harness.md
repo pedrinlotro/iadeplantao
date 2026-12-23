@@ -1,3 +1,4 @@
+data: 2026-12-23
 titulo: O que é um harness
 resumo: O código em volta do modelo que o transforma em agente: laço, ferramentas, contexto, permissões e checagens. E por que ele pesa tanto quanto o modelo.
 

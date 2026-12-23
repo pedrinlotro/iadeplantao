@@ -1,3 +1,4 @@
+data: 2026-12-22
 titulo: Entrada e saída de tokens
 resumo: O que conta como token de entrada, o que conta como saída, por que a saída costuma custar mais e como o histórico faz a conta crescer.
 
