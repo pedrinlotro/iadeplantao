@@ -20,3 +20,5 @@
 - 2026-12-23 (melhoria): resumo dos últimos 7 dias na página inicial (contagem por categoria).
 - 2026-12-23 (pedido do dono): seção Conceitos (token, entrada/saída de tokens, harness) e fila de tutoriais sobre agentes abertos, MCP, Skills e integrações.
 - 2026-12-23 (pedido do dono): conceito de IA do dia, destacado na página inicial; um novo por dia; fila em data/conceitos.md.
+- 2026-12-24: 1 item (Resumable Messages, beta, das notas de versão da plataforma Claude, aberta em leitura parcial: só o topo foi lido; sem entradas de 23 e 24/12 no trecho lido). Falhas: anthropic.com/news negado por permissão sem resposta; buscas gerais só devolveram agregadores, nada publicado deles. Sem tutorial (quinta). Sem melhoria no site hoje: foco no conceito do dia.
+- 2026-12-24 (conceito do dia): Janela de contexto, conferido na documentação da Claude; fila em data/conceitos.md atualizada.

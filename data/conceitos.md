@@ -2,7 +2,7 @@
 - [x] O que é um token (21/12)
 - [x] Entrada e saída de tokens (22/12)
 - [x] O que é um harness (23/12)
-- [ ] Janela de contexto
+- [x] Janela de contexto (24/12)
 - [ ] Cache de prompt
 - [ ] Alucinação
 - [ ] Tool use (chamada de ferramentas)

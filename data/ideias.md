@@ -8,4 +8,4 @@
 - [x] Resumo da semana (contagem por categoria na página inicial)
 - [x] Link para pular ao conteúdo e foco visível (acessibilidade)
 - [x] Seção Conceitos (token, entrada e saída de tokens, harness); novos conceitos ficam em conceitos/*.md
-- [ ] Mais conceitos: janela de contexto, cache de prompt, MCP, Skills, agente vs. workflow
+- [ ] Mais conceitos: cache de prompt, MCP, Skills, agente vs. workflow

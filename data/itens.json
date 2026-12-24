@@ -245,5 +245,14 @@
   "resumo": "Um modelo interno novo ficou 14 dias sem uso na pesquisa de capacidades. A empresa diz que isso reduziu bastante a participação dele nesse trabalho.",
   "link": "https://www.anthropic.com/news/piloting-a-speed-limit",
   "texto": "A Anthropic descreveu um piloto de política interna que chama de limite de velocidade para a auto-melhoria da IA. A ideia é impor um período de espera antes que um modelo novo seja usado na pesquisa que melhora as próprias capacidades dos modelos.\n\nNo piloto, o modelo interno chamado Model 8 passou por 14 dias de espera antes de entrar na pesquisa de capacidades. Segundo a empresa, a participação dele no uso nessa área ficou em cerca de 0,3%, contra cerca de 12% do modelo anterior nos primeiros 14 dias.\n\nSão números divulgados pela Anthropic, de um único piloto interno. Para quem desenvolve, o texto interessa como exemplo de governança de laboratório: o controle atua sobre quando a IA pode acelerar o desenvolvimento de IA, e não sobre o produto que chega à API."
+ },
+ {
+  "data": "2026-12-22",
+  "categoria": "Ferramentas",
+  "fonte": "Anthropic",
+  "titulo": "API da Claude ganha Resumable Messages, em beta, para retomar respostas interrompidas",
+  "resumo": "Uma resposta cortada por max_tokens, por tempo limite do servidor ou por pause_turn pode devolver um token de retomada, e o Claude continua de onde parou.",
+  "link": "https://platform.claude.com/docs/en/release-notes/overview",
+  "texto": "As notas de versão da plataforma Claude registram, em 22 de dezembro de 2026, o recurso Resumable Messages, em beta. Ele exige o header beta resumption-2026-10-08.\n\nSegundo a nota, quando uma resposta é interrompida por max_tokens, por timeout do servidor ou por pause_turn, ela pode devolver um token de retomada. O cliente reenvia os blocos completos junto com esse token, e o Claude segue de onde parou.\n\nA nota é curta e remete à página própria do recurso na documentação. Por ser beta, vale ler essa página e testar antes de depender dele em produção."
  }
 ]
