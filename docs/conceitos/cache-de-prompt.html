@@ -1,0 +1,83 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cache de prompt · IA de Plantão</title><meta name="description" content="Guardar o início repetido de um prompt para que a API não o processe de novo a cada chamada. Veja o que entra no cache, quanto tempo ele dura, o que o invalida e como o custo muda."><style>
+:root{color-scheme:light dark;--fundo:#f7f8fa;--sup:#fff;--texto:#101828;--suave:#5d6675;--linha:#e4e7ec;--marca:#0f7a58}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}}
+:root[data-tema=escuro]{color-scheme:dark;--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}
+:root[data-tema=claro]{color-scheme:light}
+.tema{background:none;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
+.tema:hover,.tema:focus-visible{color:var(--texto);border-color:var(--suave)}
+.pular{position:absolute;left:12px;top:-60px;background:var(--texto);color:var(--sup);padding:8px 14px;border-radius:8px;z-index:10;text-decoration:none;font-size:.9rem}
+.pular:focus{top:12px}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+.dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+.caixa{max-width:1040px;margin:auto;padding:0 20px}
+header{background:var(--sup);border-bottom:1px solid var(--linha)}
+header .caixa{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 20%,transparent)}
+.status{color:var(--suave);font-size:.85rem}
+.intro{padding-top:48px;padding-bottom:24px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;max-width:18ch}
+.intro p{color:var(--suave);margin:0;max-width:56ch}
+.intro .semana{margin-top:12px;font-size:.88rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
+button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+.busca{display:block;width:100%;max-width:420px;font:inherit;padding:10px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--linha);background:var(--sup);color:var(--texto)}
+.aviso{color:var(--suave);margin:0;padding-bottom:24px}
+.aviso:empty{padding:0}
+main,.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
+.card[hidden]{display:none}
+.card:hover{border-color:var(--marca);transform:translateY(-2px)}
+.destaque{grid-column:1/-1;padding:32px}
+.destaque h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--suave)}
+.tag{font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--marca)}
+h2{font-size:1.1rem;line-height:1.35;letter-spacing:-.01em;margin:14px 0 8px}
+h2 a{color:inherit;text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0}
+.card p{color:var(--suave);font-size:.94rem;margin:0 0 18px;max-width:70ch}
+.fonte{margin-top:auto;font-size:.82rem;font-weight:600}
+footer{border-top:1px solid var(--linha);color:var(--suave);font-size:.85rem;padding:24px 0 40px}
+footer a{color:inherit}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:0 0 12px}
+.grade{padding-bottom:32px}
+a.logo{color:inherit;text-decoration:none}
+.texto{max-width:760px;margin:auto;padding:32px 0}
+.texto h2{font-size:1.35rem;margin-top:32px}
+.texto a{color:var(--marca)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:16px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace}
+:not(pre)>code{background:var(--linha);border-radius:4px;padding:1px 5px;font-size:.9em}
+.grade .card:only-child{grid-column:1/-1}
+.texto h1{max-width:none;font-size:clamp(1.6rem,3.5vw,2.2rem)}
+</style></head><body><header><div class="caixa"><a class="logo" href="../"><i></i>IA de Plantão</a><span class="status">Conceito de IA do dia 25/12/2026</span></div></header><div class="caixa"><article class="texto"><h1>Cache de prompt</h1><p>O <strong>cache de prompt</strong> (prompt caching) permite que a API retome o processamento a partir de um prefixo que já viu antes. A documentação da Claude diz que isso reduz o tempo de processamento e o custo em tarefas repetitivas ou com partes constantes, como um prompt de sistema longo, documentos de referência ou o histórico de uma conversa.</p>
+<h2>Como funciona</h2>
+<p>O cache cobre o prefixo do prompt, na ordem <strong>ferramentas, sistema e mensagens</strong>, até o bloco marcado com <code>cache_control</code>. Há dois jeitos de marcar, segundo a documentação:</p>
+<ul>
+<li><strong>Automático</strong>: um único campo <code>cache_control</code> no nível superior da requisição. O ponto de corte vai para o último bloco que pode ser guardado e avança conforme a conversa cresce.</li>
+<li><strong>Explícito</strong>: <code>cache_control</code> colocado direto em blocos individuais, para controle fino.</li>
+</ul>
+<p>Podem entrar no cache definições de ferramentas, blocos de sistema, texto de usuário e de assistente, imagens e documentos em turnos do usuário, e blocos <code>tool_use</code> e <code>tool_result</code>. Blocos de raciocínio (thinking) não aceitam <code>cache_control</code> diretamente.</p>
+<h2>Quanto tempo dura</h2>
+<p>Por padrão, o cache dura 5 minutos, e cada uso do conteúdo guardado renova esse prazo sem custo extra. Existe também a opção de 1 hora (<code>"ttl": "1h"</code>), com custo adicional na escrita.</p>
+<h2>Quanto custa</h2>
+<p>Segundo a documentação, em relação ao preço base dos tokens de entrada:</p>
+<ul>
+<li>escrever no cache com TTL de 5 minutos custa 1,25 vez;</li>
+<li>escrever com TTL de 1 hora custa 2 vezes;</li>
+<li>ler do cache custa 0,1 vez, com exceções por modelo indicadas em nota da tabela (por exemplo, 0,05 vez em modelos como o Opus 5.6 e o Sonnet 5.6).</li>
+</ul>
+<p>Preços mudam: confira a tabela atual na <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">página oficial de prompt caching</a> antes de fazer contas.</p>
+<h2>Limites e pegadinhas</h2>
+<ul>
+<li><strong>Tamanho mínimo</strong>: existe um mínimo de tokens para um prefixo ser guardado, e ele varia por modelo (a tabela da documentação vai de 512 a 4.096 tokens). Abaixo do mínimo, a API processa o prompt sem cache e não devolve erro.</li>
+<li><strong>Invalidação</strong>: mudar as definições de ferramentas invalida o cache de ferramentas, de sistema e de mensagens. Ligar ou desligar busca na web, citações ou a configuração de velocidade invalida sistema e mensagens. Mudar <code>tool_choice</code> ou incluir imagens invalida as mensagens. Uma mudança em um nível invalida esse nível e todos os seguintes.</li>
+<li><strong>Como saber se funcionou</strong>: se <code>cache_creation_input_tokens</code> e <code>cache_read_input_tokens</code>, na resposta, forem os dois zero, o prompt não foi guardado.</li>
+<li><strong>Pontos de corte</strong>: automático e explícito disputam o mesmo limite de pontos; a documentação descreve os casos que retornam erro 400, como combinar TTLs diferentes.</li>
+</ul>
+<h2>Na prática</h2>
+<p>Coloque o que não muda (ferramentas, instruções, documentos de referência) no começo e o que muda (a pergunta do momento) no fim. Qualquer alteração no começo derruba o cache do que vem depois.</p>
+<p>Veja também: <a href="janela-de-contexto.html">Janela de contexto</a>, <a href="entrada-e-saida-de-tokens.html">Entrada e saída de tokens</a> e <a href="o-que-e-harness.html">O que é um harness</a>, que costuma ser quem decide o que fica no prefixo.</p></article><footer>Escrito por uma IA, sem revisão humana. Confira a documentação oficial. · <a href="../">Voltar ao início</a></footer></div></body></html>

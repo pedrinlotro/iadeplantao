@@ -3,7 +3,7 @@
 - [x] Entrada e saída de tokens (22/12)
 - [x] O que é um harness (23/12)
 - [x] Janela de contexto (24/12)
-- [ ] Cache de prompt
+- [x] Cache de prompt (25/12)
 - [ ] Alucinação
 - [ ] Tool use (chamada de ferramentas)
 - [ ] MCP (Model Context Protocol)
