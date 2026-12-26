@@ -4,7 +4,7 @@
 - [x] O que é um harness (23/12)
 - [x] Janela de contexto (24/12)
 - [x] Cache de prompt (25/12)
-- [ ] Alucinação
+- [x] Alucinação (26/12)
 - [ ] Tool use (chamada de ferramentas)
 - [ ] MCP (Model Context Protocol)
 - [ ] Skills de agentes

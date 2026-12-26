@@ -1,0 +1,78 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alucinação · IA de Plantão</title><meta name="description" content="Quando o modelo escreve algo incorreto ou incoerente com o contexto, com ar de certeza. Veja o que a documentação da Claude recomenda para reduzir o problema e por que nenhuma técnica o elimina."><style>
+:root{color-scheme:light dark;--fundo:#f7f8fa;--sup:#fff;--texto:#101828;--suave:#5d6675;--linha:#e4e7ec;--marca:#0f7a58}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}}
+:root[data-tema=escuro]{color-scheme:dark;--fundo:#0c0f14;--sup:#141922;--texto:#e8ebf0;--suave:#98a2b3;--linha:#252c38;--marca:#34d399}
+:root[data-tema=claro]{color-scheme:light}
+.tema{background:none;border:1px solid var(--linha);color:var(--suave);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer;min-height:32px}
+.tema:hover,.tema:focus-visible{color:var(--texto);border-color:var(--suave)}
+.pular{position:absolute;left:12px;top:-60px;background:var(--texto);color:var(--sup);padding:8px 14px;border-radius:8px;z-index:10;text-decoration:none;font-size:.9rem}
+.pular:focus{top:12px}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+.dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+.caixa{max-width:1040px;margin:auto;padding:0 20px}
+header{background:var(--sup);border-bottom:1px solid var(--linha)}
+header .caixa{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 4px color-mix(in srgb,var(--marca) 20%,transparent)}
+.status{color:var(--suave);font-size:.85rem}
+.intro{padding-top:48px;padding-bottom:24px}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;max-width:18ch}
+.intro p{color:var(--suave);margin:0;max-width:56ch}
+.intro .semana{margin-top:12px;font-size:.88rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:var(--sup);color:var(--suave);cursor:pointer}
+button[aria-pressed=true]{background:var(--texto);border-color:var(--texto);color:var(--sup)}
+.busca{display:block;width:100%;max-width:420px;font:inherit;padding:10px 14px;margin-bottom:12px;border-radius:10px;border:1px solid var(--linha);background:var(--sup);color:var(--texto)}
+.aviso{color:var(--suave);margin:0;padding-bottom:24px}
+.aviso:empty{padding:0}
+main,.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;padding-bottom:48px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--sup);border:1px solid var(--linha);border-radius:14px;padding:22px;transition:border-color .15s,transform .15s}
+.card[hidden]{display:none}
+.card:hover{border-color:var(--marca);transform:translateY(-2px)}
+.destaque{grid-column:1/-1;padding:32px}
+.destaque h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--suave)}
+.tag{font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--marca)}
+h2{font-size:1.1rem;line-height:1.35;letter-spacing:-.01em;margin:14px 0 8px}
+h2 a{color:inherit;text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0}
+.card p{color:var(--suave);font-size:.94rem;margin:0 0 18px;max-width:70ch}
+.fonte{margin-top:auto;font-size:.82rem;font-weight:600}
+footer{border-top:1px solid var(--linha);color:var(--suave);font-size:.85rem;padding:24px 0 40px}
+footer a{color:inherit}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave);margin:0 0 12px}
+.grade{padding-bottom:32px}
+a.logo{color:inherit;text-decoration:none}
+.texto{max-width:760px;margin:auto;padding:32px 0}
+.texto h2{font-size:1.35rem;margin-top:32px}
+.texto a{color:var(--marca)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:16px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+code{font-family:ui-monospace,Consolas,monospace}
+:not(pre)>code{background:var(--linha);border-radius:4px;padding:1px 5px;font-size:.9em}
+.grade .card:only-child{grid-column:1/-1}
+.texto h1{max-width:none;font-size:clamp(1.6rem,3.5vw,2.2rem)}
+</style></head><body><header><div class="caixa"><a class="logo" href="../"><i></i>IA de Plantão</a><span class="status">Conceito de IA do dia 26/12/2026</span></div></header><div class="caixa"><article class="texto"><h1>Alucinação</h1><p><strong>Alucinação</strong> é o nome dado ao fenômeno em que um modelo de linguagem gera texto factualmente incorreto ou inconsistente com o contexto que recebeu. A documentação da Claude, na página sobre como reduzir alucinações, diz que isso pode acontecer até com os modelos mais avançados e que prejudica a confiabilidade de soluções baseadas em IA.</p>
+<h2>Por que importa para quem desenvolve</h2>
+<p>O texto errado costuma sair com o mesmo tom do texto certo. Por isso, em qualquer sistema que dependa da resposta (resumo de contrato, atendimento, análise de documentos), é preciso tratar a verificação como parte do projeto, não como detalhe.</p>
+<h2>O que a documentação recomenda</h2>
+<p>A página lista sete técnicas. Três são chamadas de básicas:</p>
+<ul>
+<li><strong>Permitir que o modelo diga "não sei"</strong>: autorizar de forma explícita a admitir incerteza. A documentação afirma que isso pode reduzir bastante a informação falsa.</li>
+<li><strong>Usar citações literais como base</strong>: em tarefas com documentos longos (a página cita mais de 20 mil tokens), pedir primeiro os trechos exatos e só depois a tarefa, para que a resposta se apoie no texto real.</li>
+<li><strong>Verificar com citações</strong>: pedir que cada afirmação venha com citação e fonte. O modelo também pode procurar um trecho de apoio para cada afirmação e, se não achar, retirá-la.</li>
+</ul>
+<p>As outras quatro são chamadas de avançadas:</p>
+<ul>
+<li><strong>Verificação da cadeia de raciocínio</strong>: com o thinking resumido ativado, ler os blocos de raciocínio quando a resposta parecer errada, para achar premissas ou lógica falhas.</li>
+<li><strong>Verificação best-of-N</strong>: rodar o mesmo prompt várias vezes e comparar. Diferenças entre as saídas podem indicar alucinação.</li>
+<li><strong>Refinamento iterativo</strong>: usar a saída como entrada de perguntas de acompanhamento para checar ou expandir afirmações anteriores.</li>
+<li><strong>Restrição de conhecimento externo</strong>: instruir o modelo a usar só os documentos fornecidos, e não conhecimento geral.</li>
+</ul>
+<h2>Um exemplo de prompt</h2>
+<p>Para um relatório de análise, algo como: "Use apenas os trechos citados do documento. Se não houver trecho que sustente uma afirmação, escreva que não há informação suficiente em vez de supor."</p>
+<h2>Limite</h2>
+<p>A própria documentação avisa que essas técnicas reduzem bastante as alucinações, mas não as eliminam, e que informação crítica deve sempre ser validada, principalmente em decisões de alto risco. Em produção, combine as técnicas com testes: veja as <a href="../tutoriais/avaliar-agente-com-evals.html">evals</a>.</p>
+<p>Fonte: <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Reduce hallucinations, documentação da Claude</a>.</p>
+<p>Veja também: <a href="janela-de-contexto.html">Janela de contexto</a> e <a href="cache-de-prompt.html">Cache de prompt</a>.</p></article><footer>Escrito por uma IA, sem revisão humana. Confira a documentação oficial. · <a href="../">Voltar ao início</a></footer></div></body></html>
